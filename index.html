@@ -6,641 +6,381 @@
   <title>El Rincón de Liper – Utensilios de Pastelería</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
   <style>
-    /* ── RESET & BASE ──────────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green-dark:   #6B8F6B;
-      --green-mid:    #8FAF8C;
-      --green-light:  #C7DBC5;
-      --green-pale:   #EAF3E9;
-      --cream:        #FBF7F0;
-      --ivory:        #F5EFE0;
-      --brown-soft:   #A08060;
-      --text-dark:    #2E3A2E;
-      --text-mid:     #5A6B5A;
-      --white:        #FFFFFF;
-      --radius:       12px;
-      --shadow:       0 4px 24px rgba(107,143,107,.15);
-      --transition:   .3s ease;
+      --green-dark:  #6B8F6B;
+      --green-mid:   #8FAF8C;
+      --green-light: #C7DBC5;
+      --green-pale:  #EAF3E9;
+      --cream:       #FBF7F0;
+      --ivory:       #F5EFE0;
+      --text-dark:   #2E3A2E;
+      --text-mid:    #5A6B5A;
+      --white:       #FFFFFF;
+      --radius:      14px;
+      --shadow:      0 4px 28px rgba(107,143,107,.14);
+      --shadow-lg:   0 12px 40px rgba(107,143,107,.20);
+      --transition:  .3s ease;
     }
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Lato', sans-serif;
-      background: var(--cream);
-      color: var(--text-dark);
-      line-height: 1.7;
-    }
-    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
-    a { text-decoration: none; color: inherit; }
-    img { max-width: 100%; display: block; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--text-dark); line-height:1.7; }
+    h1,h2,h3,h4 { font-family:'Playfair Display',serif; line-height:1.2; }
+    a { text-decoration:none; color:inherit; }
+    img { max-width:100%; display:block; }
 
-    /* ── LANGUAGE SWITCHER ─────────────────────────────────────── */
-    #lang-bar {
-      background: var(--green-dark);
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 32px;
-    }
-    #lang-bar button {
-      background: transparent;
-      border: 1px solid rgba(255,255,255,.4);
-      color: var(--white);
-      font-size: .75rem;
-      font-family: 'Lato', sans-serif;
-      letter-spacing: .08em;
-      padding: 3px 10px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    #lang-bar button:hover,
-    #lang-bar button.active {
-      background: var(--white);
-      color: var(--green-dark);
-      border-color: var(--white);
-    }
+    /* PROGRESS BAR */
+    #progress-bar { position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg,var(--green-mid),var(--green-dark)); z-index:9999; transition:width .1s linear; }
 
-    /* ── HEADER / NAV ──────────────────────────────────────────── */
-    header {
-      background: var(--cream);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 12px rgba(107,143,107,.1);
-    }
-    nav {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .logo-wrap { display: flex; align-items: center; gap: 14px; }
-    .logo-wrap img { height: 64px; width: 64px; border-radius: 50%; object-fit: cover; }
-    .logo-text { display: flex; flex-direction: column; }
-    .logo-text .brand  { font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--green-dark); font-weight:700; letter-spacing:.02em; }
-    .logo-text .tagline{ font-size:.7rem; color:var(--green-mid); letter-spacing:.12em; text-transform:uppercase; }
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a {
-      font-size: .9rem;
-      font-weight: 700;
-      letter-spacing: .05em;
-      color: var(--text-mid);
-      transition: color var(--transition);
-    }
-    .nav-links a:hover { color: var(--green-dark); }
-    .nav-cta {
-      background: var(--green-dark);
-      color: var(--white) !important;
-      padding: 8px 22px;
-      border-radius: 24px;
-      font-size: .85rem !important;
-      transition: background var(--transition) !important;
-    }
-    .nav-cta:hover { background: var(--green-mid) !important; }
-    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
-    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); margin: 5px 0; border-radius: 2px; transition: var(--transition); }
+    /* TOP BAR */
+    #lang-bar { background:var(--green-dark); display:flex; justify-content:space-between; align-items:center; padding:6px 32px; gap:8px; }
+    .lang-left { font-size:.72rem; color:rgba(255,255,255,.75); letter-spacing:.04em; }
+    .lang-right { display:flex; gap:4px; align-items:center; }
+    #lang-bar button { background:transparent; border:1px solid rgba(255,255,255,.4); color:var(--white); font-size:.72rem; font-family:'Lato',sans-serif; letter-spacing:.08em; padding:3px 10px; border-radius:20px; cursor:pointer; transition:var(--transition); }
+    #lang-bar button:hover, #lang-bar button.active { background:var(--white); color:var(--green-dark); border-color:var(--white); }
 
-    /* ── HERO ──────────────────────────────────────────────────── */
-    #hero {
-      background: linear-gradient(135deg, var(--green-pale) 0%, var(--ivory) 60%, var(--cream) 100%);
-      padding: 100px 32px 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    #hero::before {
-      content: '';
-      position: absolute;
-      width: 600px; height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--green-light) 0%, transparent 70%);
-      top: -200px; left: -200px;
-      opacity: .4;
-    }
-    #hero::after {
-      content: '';
-      position: absolute;
-      width: 400px; height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--ivory) 0%, transparent 70%);
-      bottom: -100px; right: -100px;
-      opacity: .6;
-    }
-    .hero-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
-    .hero-badge {
-      display: inline-block;
-      background: var(--green-light);
-      color: var(--green-dark);
-      font-size: .78rem;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 6px 18px;
-      border-radius: 20px;
-      margin-bottom: 24px;
-      font-weight: 700;
-    }
-    #hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); color: var(--green-dark); margin-bottom: 20px; }
-    #hero p  { font-size: 1.1rem; color: var(--text-mid); max-width: 540px; margin: 0 auto 36px; }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary {
-      background: var(--green-dark);
-      color: var(--white);
-      padding: 14px 34px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: .95rem;
-      letter-spacing: .04em;
-      transition: var(--transition);
-      box-shadow: 0 6px 20px rgba(107,143,107,.35);
-    }
-    .btn-primary:hover { background: var(--green-mid); transform: translateY(-2px); }
-    .btn-outline {
-      border: 2px solid var(--green-dark);
-      color: var(--green-dark);
-      padding: 12px 32px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: .95rem;
-      letter-spacing: .04em;
-      transition: var(--transition);
-    }
-    .btn-outline:hover { background: var(--green-pale); transform: translateY(-2px); }
-    .hero-img { margin: 48px auto 0; max-width: 260px; filter: drop-shadow(0 12px 32px rgba(107,143,107,.25)); }
+    /* HEADER */
+    header { background:var(--cream); position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(107,143,107,.1); transition:background .3s,box-shadow .3s,backdrop-filter .3s; }
+    header.scrolled { background:rgba(251,247,240,.88); backdrop-filter:blur(12px); box-shadow:0 2px 24px rgba(107,143,107,.18); }
+    nav { max-width:1200px; margin:0 auto; padding:12px 32px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo-wrap { display:flex; align-items:center; gap:14px; }
+    .logo-wrap img { height:60px; width:60px; border-radius:50%; object-fit:cover; transition:transform var(--transition); }
+    .logo-wrap img:hover { transform:scale(1.05); }
+    .logo-text { display:flex; flex-direction:column; }
+    .logo-text .brand  { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--green-dark); font-weight:700; letter-spacing:.02em; }
+    .logo-text .tagline{ font-size:.68rem; color:var(--green-mid); letter-spacing:.12em; text-transform:uppercase; }
+    .nav-center { display:flex; gap:28px; list-style:none; }
+    .nav-center a { font-size:.88rem; font-weight:700; letter-spacing:.04em; color:var(--text-mid); transition:color var(--transition); position:relative; }
+    .nav-center a::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:var(--green-dark); border-radius:2px; transition:width var(--transition); }
+    .nav-center a:hover { color:var(--green-dark); }
+    .nav-center a:hover::after { width:100%; }
+    .nav-right { display:flex; align-items:center; gap:10px; }
+    .nav-cta { background:var(--green-dark); color:var(--white)!important; padding:8px 20px; border-radius:24px; font-size:.83rem!important; font-weight:700; transition:background var(--transition),transform var(--transition)!important; }
+    .nav-cta:hover { background:var(--green-mid)!important; transform:translateY(-1px)!important; }
+    .nav-admin { display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--green-light); color:var(--text-mid); padding:7px 16px; border-radius:24px; font-size:.78rem; font-weight:700; letter-spacing:.04em; transition:all var(--transition); white-space:nowrap; }
+    .nav-admin:hover { border-color:var(--green-dark); color:var(--green-dark); background:var(--green-pale); transform:translateY(-1px); }
+    .hamburger { display:none; background:none; border:none; cursor:pointer; padding:4px; z-index:300; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--green-dark); margin:5px 0; border-radius:2px; transition:var(--transition); }
 
-    /* ── SECTION WRAPPER ───────────────────────────────────────── */
-    section { padding: 80px 32px; }
-    .section-label {
-      text-align: center;
-      font-size: .75rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--green-mid);
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .section-title {
-      text-align: center;
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      color: var(--green-dark);
-      margin-bottom: 14px;
-    }
-    .section-sub {
-      text-align: center;
-      color: var(--text-mid);
-      max-width: 560px;
-      margin: 0 auto 52px;
-      font-size: .97rem;
-    }
+    /* FADE-IN */
+    .fade-in { opacity:0; transform:translateY(28px); transition:opacity .6s ease,transform .6s ease; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+    .fade-in-delay-1 { transition-delay:.1s; }
+    .fade-in-delay-2 { transition-delay:.2s; }
+    .fade-in-delay-3 { transition-delay:.3s; }
+    .fade-in-delay-4 { transition-delay:.4s; }
 
-    /* ── CATEGORIES ────────────────────────────────────────────── */
-    #categories { background: var(--white); }
-    .categories-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 24px;
-    }
-    .cat-card {
-      background: var(--cream);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      transition: var(--transition);
-      cursor: pointer;
-      border: 2px solid transparent;
-    }
-    .cat-card:hover {
-      border-color: var(--green-light);
-      background: var(--green-pale);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-    }
-    .cat-icon { font-size: 2.6rem; margin-bottom: 14px; }
-    .cat-card h3 { font-size: 1rem; color: var(--green-dark); margin-bottom: 8px; }
-    .cat-card p  { font-size: .82rem; color: var(--text-mid); }
+    /* HERO */
+    #hero { background:linear-gradient(135deg,var(--green-pale) 0%,var(--ivory) 55%,var(--cream) 100%); padding:80px 32px 72px; position:relative; overflow:hidden; }
+    #hero::before { content:''; position:absolute; width:700px; height:700px; border-radius:50%; background:radial-gradient(circle,var(--green-light) 0%,transparent 70%); top:-250px; left:-250px; opacity:.3; }
+    #hero::after  { content:''; position:absolute; width:500px; height:500px; border-radius:50%; background:radial-gradient(circle,var(--ivory) 0%,transparent 70%); bottom:-150px; right:-150px; opacity:.5; }
+    .hero-inner { position:relative; z-index:1; max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
+    .hero-badge { display:inline-block; background:var(--green-light); color:var(--green-dark); font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; padding:5px 16px; border-radius:20px; margin-bottom:20px; font-weight:700; }
+    #hero h1 { font-size:clamp(2rem,4.5vw,3.4rem); color:var(--green-dark); margin-bottom:18px; }
+    #hero h1 em { font-style:italic; color:var(--green-mid); }
+    #hero .hero-desc { font-size:1.05rem; color:var(--text-mid); max-width:500px; margin-bottom:32px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary { background:var(--green-dark); color:var(--white); padding:13px 32px; border-radius:30px; font-weight:700; font-size:.93rem; letter-spacing:.04em; transition:var(--transition); box-shadow:0 6px 20px rgba(107,143,107,.35); display:inline-flex; align-items:center; gap:8px; }
+    .btn-primary:hover { background:var(--green-mid); transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+    .btn-outline { border:2px solid var(--green-dark); color:var(--green-dark); padding:11px 30px; border-radius:30px; font-weight:700; font-size:.93rem; letter-spacing:.04em; transition:var(--transition); display:inline-flex; align-items:center; gap:8px; }
+    .btn-outline:hover { background:var(--green-pale); transform:translateY(-2px); }
+    .hero-visual { display:flex; align-items:center; justify-content:center; background:var(--white); border-radius:50%; padding:32px; box-shadow:var(--shadow-lg); width:260px; height:260px; flex-shrink:0; }
+    .hero-visual img { max-width:180px; }
+    .hero-info-row { display:flex; gap:24px; margin-top:36px; padding-top:28px; border-top:1px solid var(--green-light); flex-wrap:wrap; }
+    .hero-info-item { display:flex; align-items:center; gap:8px; font-size:.84rem; color:var(--text-mid); }
+    .hero-info-item .ico { font-size:1.1rem; }
 
-    /* ── FEATURED PRODUCTS ─────────────────────────────────────── */
-    #products { background: var(--green-pale); }
-    .products-grid {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 28px;
-    }
-    .product-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: var(--transition);
-    }
-    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(107,143,107,.22); }
-    .product-img {
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      background: linear-gradient(135deg, var(--green-pale), var(--ivory));
-    }
-    .product-body { padding: 20px; }
-    .product-body h3 { font-size: 1rem; color: var(--green-dark); margin-bottom: 6px; }
-    .product-body p  { font-size: .82rem; color: var(--text-mid); margin-bottom: 14px; }
-    .product-footer { display: flex; align-items: center; justify-content: space-between; }
-    .price { font-family:'Playfair Display',serif; font-size:1.15rem; color:var(--green-dark); font-weight:700; }
-    .add-btn {
-      background: var(--green-dark);
-      color: var(--white);
-      border: none;
-      border-radius: 20px;
-      padding: 6px 16px;
-      font-size: .8rem;
-      font-family: 'Lato', sans-serif;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .add-btn:hover { background: var(--green-mid); }
-    .badge-new {
-      display: inline-block;
-      background: var(--green-light);
-      color: var(--green-dark);
-      font-size: .65rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-bottom: 6px;
-    }
+    /* SECTION */
+    section { padding:80px 32px; }
+    .section-label { text-align:center; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--green-mid); font-weight:700; margin-bottom:8px; }
+    .section-title { text-align:center; font-size:clamp(1.5rem,3vw,2.3rem); color:var(--green-dark); margin-bottom:12px; }
+    .section-sub   { text-align:center; color:var(--text-mid); max-width:540px; margin:0 auto 48px; font-size:.95rem; }
 
-    /* ── WHY US ────────────────────────────────────────────────── */
-    #why { background: var(--white); }
-    .why-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 32px;
-    }
-    .why-item { text-align: center; }
-    .why-icon {
-      width: 68px; height: 68px;
-      border-radius: 50%;
-      background: var(--green-pale);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      margin: 0 auto 18px;
-      transition: var(--transition);
-    }
-    .why-item:hover .why-icon { background: var(--green-light); transform: scale(1.1); }
-    .why-item h3 { font-size: 1rem; color: var(--green-dark); margin-bottom: 8px; }
-    .why-item p  { font-size: .85rem; color: var(--text-mid); }
+    /* CATEGORIES */
+    #categories { background:var(--white); }
+    .categories-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; }
+    .cat-card { background:var(--cream); border-radius:var(--radius); padding:32px 18px; text-align:center; transition:var(--transition); cursor:default; border:2px solid transparent; }
+    .cat-card:hover { border-color:var(--green-light); background:var(--green-pale); transform:translateY(-5px); box-shadow:var(--shadow); }
+    .cat-icon { font-size:2.4rem; margin-bottom:12px; transition:transform var(--transition); }
+    .cat-card:hover .cat-icon { transform:scale(1.15); }
+    .cat-card h3 { font-size:.95rem; color:var(--green-dark); margin-bottom:6px; }
+    .cat-card p  { font-size:.78rem; color:var(--text-mid); }
 
-    /* ── ABOUT ─────────────────────────────────────────────────── */
-    #about {
-      background: linear-gradient(135deg, var(--ivory) 0%, var(--green-pale) 100%);
-    }
-    .about-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-    .about-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--white);
-      border-radius: 24px;
-      padding: 48px;
-      box-shadow: var(--shadow);
-    }
-    .about-visual img { max-width: 240px; }
-    .about-text .section-title,
-    .about-text .section-label { text-align: left; }
-    .about-text .section-label { margin-bottom: 8px; }
-    .about-text p { color: var(--text-mid); margin-bottom: 16px; font-size: .95rem; }
-    .stat-row { display: flex; gap: 32px; margin-top: 32px; }
-    .stat { text-align: center; }
-    .stat .num { font-family:'Playfair Display',serif; font-size:2rem; color:var(--green-dark); font-weight:700; }
-    .stat .lbl { font-size:.75rem; color:var(--text-mid); text-transform:uppercase; letter-spacing:.08em; }
+    /* CATALOG / SHOWCASE */
+    #catalog { background:var(--green-pale); }
+    .catalog-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+    .catalog-card { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:var(--transition); }
+    .catalog-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .catalog-img { height:170px; display:flex; align-items:center; justify-content:center; font-size:3.8rem; background:linear-gradient(135deg,var(--green-pale),var(--ivory)); }
+    .catalog-body { padding:18px 20px 20px; }
+    .catalog-body h3 { font-size:.98rem; color:var(--green-dark); margin-bottom:6px; }
+    .catalog-body p  { font-size:.8rem; color:var(--text-mid); line-height:1.55; margin-bottom:14px; }
+    .in-store-badge { display:inline-flex; align-items:center; gap:5px; background:var(--green-pale); border:1px solid var(--green-light); color:var(--green-dark); font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 12px; border-radius:20px; }
+    .highlight-badge { display:inline-block; background:var(--green-light); color:var(--green-dark); font-size:.62rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:2px 8px; border-radius:10px; margin-bottom:8px; }
 
-    /* ── NEWSLETTER ────────────────────────────────────────────── */
-    #newsletter {
-      background: var(--green-dark);
-      padding: 72px 32px;
-      text-align: center;
-    }
-    #newsletter h2 { font-size: clamp(1.5rem, 3vw, 2rem); color: var(--white); margin-bottom: 12px; }
-    #newsletter p  { color: var(--green-light); margin-bottom: 32px; font-size: .95rem; }
-    .newsletter-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
-    .newsletter-form input {
-      flex: 1;
-      min-width: 220px;
-      padding: 13px 20px;
-      border-radius: 30px;
-      border: none;
-      font-family: 'Lato', sans-serif;
-      font-size: .9rem;
-      background: rgba(255,255,255,.15);
-      color: var(--white);
-      outline: none;
-    }
-    .newsletter-form input::placeholder { color: rgba(255,255,255,.55); }
-    .newsletter-form input:focus { background: rgba(255,255,255,.25); }
-    .newsletter-form button {
-      padding: 13px 28px;
-      background: var(--white);
-      color: var(--green-dark);
-      border: none;
-      border-radius: 30px;
-      font-family: 'Lato', sans-serif;
-      font-weight: 700;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .newsletter-form button:hover { background: var(--cream); transform: translateY(-2px); }
+    /* WHY / EXPERIENCE */
+    #why { background:var(--white); }
+    .why-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:28px; }
+    .why-item { text-align:center; padding:28px 20px; border-radius:var(--radius); transition:var(--transition); }
+    .why-item:hover { background:var(--green-pale); }
+    .why-icon { width:68px; height:68px; border-radius:50%; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:1.8rem; margin:0 auto 16px; transition:var(--transition); }
+    .why-item:hover .why-icon { background:var(--green-light); transform:scale(1.1) rotate(-5deg); }
+    .why-item h3 { font-size:.98rem; color:var(--green-dark); margin-bottom:7px; }
+    .why-item p  { font-size:.83rem; color:var(--text-mid); }
 
-    /* ── CONTACT ───────────────────────────────────────────────── */
-    #contact { background: var(--cream); }
-    .contact-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 56px;
-      align-items: start;
-    }
-    .contact-info h3 { color: var(--green-dark); margin-bottom: 24px; font-size:1.2rem; }
-    .contact-item { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
-    .contact-item .ci-icon { font-size: 1.3rem; margin-top: 2px; }
-    .contact-item p { font-size: .88rem; color: var(--text-mid); }
-    .contact-item strong { color: var(--text-dark); display: block; margin-bottom: 2px; }
-    .contact-form { display: flex; flex-direction: column; gap: 14px; }
-    .contact-form input,
-    .contact-form textarea {
-      width: 100%;
-      padding: 12px 18px;
-      border: 2px solid var(--green-light);
-      border-radius: var(--radius);
-      background: var(--white);
-      font-family: 'Lato', sans-serif;
-      font-size: .9rem;
-      color: var(--text-dark);
-      outline: none;
-      transition: border-color var(--transition);
-    }
-    .contact-form input:focus,
-    .contact-form textarea:focus { border-color: var(--green-dark); }
-    .contact-form textarea { resize: vertical; min-height: 130px; }
-    .contact-form button {
-      align-self: flex-start;
-      background: var(--green-dark);
-      color: var(--white);
-      border: none;
-      padding: 13px 32px;
-      border-radius: 30px;
-      font-family: 'Lato', sans-serif;
-      font-weight: 700;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .contact-form button:hover { background: var(--green-mid); transform: translateY(-2px); }
+    /* TESTIMONIALS */
+    #testimonials { background:linear-gradient(135deg,var(--green-pale) 0%,var(--ivory) 100%); }
+    .testi-grid { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+    .testi-card { background:var(--white); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); transition:var(--transition); }
+    .testi-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .testi-stars { color:#E8B84B; font-size:1rem; margin-bottom:12px; letter-spacing:2px; }
+    .testi-text { font-size:.9rem; color:var(--text-mid); font-style:italic; line-height:1.7; margin-bottom:18px; }
+    .testi-text::before { content:'"'; font-family:'Playfair Display',serif; font-size:2.5rem; color:var(--green-light); line-height:0; vertical-align:-.5rem; margin-right:4px; }
+    .testi-author { display:flex; align-items:center; gap:12px; }
+    .testi-avatar { width:40px; height:40px; border-radius:50%; background:var(--green-pale); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .testi-name { font-weight:700; font-size:.85rem; color:var(--text-dark); }
+    .testi-role { font-size:.75rem; color:var(--green-mid); }
 
-    /* ── FOOTER ────────────────────────────────────────────────── */
-    footer {
-      background: var(--text-dark);
-      color: rgba(255,255,255,.65);
-      padding: 52px 32px 28px;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 40px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid rgba(255,255,255,.1);
-    }
-    .footer-brand .brand { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--white); margin-bottom: 10px; display:block; }
-    .footer-brand p { font-size: .83rem; line-height: 1.7; }
-    .footer-col h4 { color: var(--white); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 18px; }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col ul a { font-size: .83rem; transition: color var(--transition); }
-    .footer-col ul a:hover { color: var(--green-light); }
-    .social-row { display: flex; gap: 12px; margin-top: 18px; }
-    .social-btn {
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-    .social-btn:hover { background: var(--green-mid); }
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 24px auto 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: .78rem;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    /* ABOUT */
+    #about { background:var(--cream); }
+    .about-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-visual { display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--green-pale),var(--ivory)); border-radius:24px; padding:48px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .about-visual::before { content:''; position:absolute; width:200px; height:200px; border-radius:50%; background:var(--green-light); opacity:.3; top:-60px; right:-60px; }
+    .about-visual img { max-width:220px; position:relative; z-index:1; filter:drop-shadow(0 8px 20px rgba(107,143,107,.2)); }
+    .about-text .section-title, .about-text .section-label { text-align:left; }
+    .about-text .section-label { margin-bottom:8px; }
+    .about-text p { color:var(--text-mid); margin-bottom:16px; font-size:.95rem; }
+    .stat-row { display:flex; gap:28px; margin-top:32px; padding-top:24px; border-top:1px solid var(--green-light); }
+    .stat .num { font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--green-dark); font-weight:700; }
+    .stat .lbl { font-size:.72rem; color:var(--text-mid); text-transform:uppercase; letter-spacing:.08em; }
 
-    /* ── RESPONSIVE ────────────────────────────────────────────── */
-    @media (max-width: 900px) {
-      .about-inner  { grid-template-columns: 1fr; }
-      .about-visual { padding: 32px; }
-      .contact-inner{ grid-template-columns: 1fr; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      nav { padding: 12px 20px; }
-      .nav-links { display: none; }
-      .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--cream); align-items: center; justify-content: center; gap: 32px; z-index: 200; }
-      .nav-links.open .nav-cta { display: block; }
-      .hamburger { display: block; z-index: 300; }
-      section { padding: 56px 20px; }
-      .stat-row { gap: 20px; }
-      .footer-inner { grid-template-columns: 1fr; }
-      #lang-bar { padding: 6px 16px; }
-    }
+    /* VISIT / MAP CTA */
+    #visit { background:var(--green-dark); padding:72px 32px; text-align:center; position:relative; overflow:hidden; }
+    #visit::before { content:''; position:absolute; width:400px; height:400px; border-radius:50%; background:rgba(255,255,255,.04); top:-150px; left:-100px; }
+    #visit::after  { content:''; position:absolute; width:300px; height:300px; border-radius:50%; background:rgba(255,255,255,.04); bottom:-100px; right:-80px; }
+    #visit h2 { font-size:clamp(1.4rem,3vw,2rem); color:var(--white); margin-bottom:10px; position:relative; z-index:1; }
+    #visit p  { color:var(--green-light); margin-bottom:32px; font-size:.95rem; position:relative; z-index:1; max-width:500px; margin-left:auto; margin-right:auto; }
+    .visit-details { display:flex; gap:40px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; margin-bottom:36px; }
+    .visit-detail { text-align:center; }
+    .visit-detail .vd-icon { font-size:1.6rem; margin-bottom:6px; }
+    .visit-detail .vd-label { font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--green-light); margin-bottom:4px; }
+    .visit-detail .vd-val { font-size:.9rem; color:var(--white); font-weight:700; }
+    .btn-visit { display:inline-flex; align-items:center; gap:8px; background:var(--white); color:var(--green-dark); padding:13px 32px; border-radius:30px; font-weight:700; font-size:.93rem; transition:var(--transition); position:relative; z-index:1; }
+    .btn-visit:hover { background:var(--cream); transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.15); }
 
-    /* ── TOAST ─────────────────────────────────────────────────── */
-    #toast {
-      position: fixed;
-      bottom: 32px;
-      right: 32px;
-      background: var(--green-dark);
-      color: var(--white);
-      padding: 14px 24px;
-      border-radius: 10px;
-      font-size: .88rem;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all .3s ease;
-      pointer-events: none;
-      z-index: 999;
+    /* CONTACT */
+    #contact { background:var(--ivory); }
+    .contact-inner { max-width:900px; margin:0 auto; display:grid; grid-template-columns:1fr 1.6fr; gap:56px; align-items:start; }
+    .contact-info h3 { color:var(--green-dark); margin-bottom:24px; font-size:1.15rem; }
+    .contact-item { display:flex; gap:14px; margin-bottom:20px; align-items:flex-start; }
+    .contact-item .ci-icon { font-size:1.2rem; margin-top:2px; }
+    .contact-item p { font-size:.86rem; color:var(--text-mid); }
+    .contact-item strong { color:var(--text-dark); display:block; margin-bottom:2px; font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+    .contact-form { display:flex; flex-direction:column; gap:12px; }
+    .contact-form input, .contact-form textarea { width:100%; padding:12px 18px; border:2px solid var(--green-light); border-radius:var(--radius); background:var(--white); font-family:'Lato',sans-serif; font-size:.88rem; color:var(--text-dark); outline:none; transition:border-color var(--transition); }
+    .contact-form input:focus, .contact-form textarea:focus { border-color:var(--green-dark); }
+    .contact-form textarea { resize:vertical; min-height:120px; }
+    .contact-form button { align-self:flex-start; background:var(--green-dark); color:var(--white); border:none; padding:13px 30px; border-radius:30px; font-family:'Lato',sans-serif; font-weight:700; font-size:.88rem; cursor:pointer; transition:var(--transition); }
+    .contact-form button:hover { background:var(--green-mid); transform:translateY(-2px); }
+
+    /* FOOTER */
+    footer { background:var(--text-dark); color:rgba(255,255,255,.6); padding:52px 32px 28px; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08); }
+    .footer-brand .brand { font-family:'Playfair Display',serif; font-size:1.25rem; color:var(--white); margin-bottom:10px; display:block; }
+    .footer-brand p { font-size:.82rem; line-height:1.7; }
+    .footer-col h4 { color:var(--white); font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:16px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+    .footer-col ul a { font-size:.82rem; transition:color var(--transition); }
+    .footer-col ul a:hover { color:var(--green-light); }
+    .social-row { display:flex; gap:10px; margin-top:18px; }
+    .social-btn { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:.95rem; transition:var(--transition); cursor:pointer; }
+    .social-btn:hover { background:var(--green-mid); transform:translateY(-2px); }
+    .footer-bottom { max-width:1200px; margin:24px auto 0; display:flex; justify-content:space-between; align-items:center; font-size:.76rem; flex-wrap:wrap; gap:8px; }
+    .footer-admin-link { color:rgba(255,255,255,.3); font-size:.72rem; transition:color var(--transition); }
+    .footer-admin-link:hover { color:var(--green-light); }
+
+    /* BACK TO TOP */
+    #back-top { position:fixed; bottom:28px; right:28px; width:44px; height:44px; background:var(--green-dark); color:var(--white); border:none; border-radius:50%; font-size:1.1rem; cursor:pointer; box-shadow:var(--shadow); opacity:0; transform:translateY(20px); transition:opacity .3s,transform .3s,background .3s; z-index:998; display:flex; align-items:center; justify-content:center; }
+    #back-top.visible { opacity:1; transform:translateY(0); }
+    #back-top:hover { background:var(--green-mid); transform:translateY(-3px); }
+
+    /* TOAST */
+    #toast { position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--text-dark); color:var(--white); padding:12px 26px; border-radius:10px; font-size:.86rem; box-shadow:var(--shadow-lg); opacity:0; transition:all .3s ease; pointer-events:none; z-index:999; white-space:nowrap; }
+    #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width:960px) {
+      .hero-inner { grid-template-columns:1fr; text-align:center; }
+      .hero-visual { margin:0 auto; }
+      .hero-desc { margin:0 auto 32px; }
+      .hero-btns { justify-content:center; }
+      .hero-info-row { justify-content:center; }
+      .about-inner { grid-template-columns:1fr; }
+      .about-visual { padding:32px; }
+      .about-text .section-title,.about-text .section-label { text-align:center; }
+      .stat-row { justify-content:center; }
+      .contact-inner { grid-template-columns:1fr; }
+      .footer-inner { grid-template-columns:1fr 1fr; }
     }
-    #toast.show { opacity: 1; transform: translateY(0); }
+    @media (max-width:640px) {
+      nav { padding:10px 18px; }
+      .nav-center { display:none; }
+      .nav-center.open { display:flex; flex-direction:column; position:fixed; top:0; left:0; right:0; bottom:0; background:var(--cream); align-items:center; justify-content:center; gap:28px; z-index:200; }
+      .nav-right .nav-cta,.nav-right .nav-admin { display:none; }
+      .hamburger { display:block; }
+      section { padding:56px 18px; }
+      .footer-inner { grid-template-columns:1fr; }
+      #lang-bar { padding:6px 18px; }
+      .lang-left { display:none; }
+      .hero-visual { width:200px; height:200px; padding:24px; }
+      .hero-visual img { max-width:140px; }
+      .visit-details { gap:24px; }
+    }
   </style>
 </head>
 <body>
 
-<!-- LANGUAGE BAR -->
+<div id="progress-bar"></div>
+
+<!-- TOP BAR -->
 <div id="lang-bar">
-  <button onclick="setLang('it')" class="active" id="btn-it">IT</button>
-  <button onclick="setLang('es')" id="btn-es">ES</button>
-  <button onclick="setLang('en')" id="btn-en">EN</button>
-  <button onclick="setLang('fr')" id="btn-fr">FR</button>
+  <span class="lang-left" data-i18n="topbar.info">📍 Vieni a trovarci – Av. Eusebio Ayala, Asunción 001231</span>
+  <div class="lang-right">
+    <button onclick="setLang('it')" class="active" id="btn-it">IT</button>
+    <button onclick="setLang('es')" id="btn-es">ES</button>
+    <button onclick="setLang('en')" id="btn-en">EN</button>
+    <button onclick="setLang('fr')" id="btn-fr">FR</button>
+  </div>
 </div>
 
 <!-- HEADER -->
-<header>
+<header id="main-header">
   <nav>
     <div class="logo-wrap">
-      <img src="logo.png" alt="El Rincón de Liper Logo" onerror="this.style.display='none'" />
+      <img src="logo.png" alt="El Rincón de Liper" onerror="this.style.display='none'" />
       <div class="logo-text">
         <span class="brand">El Rincón de Liper</span>
         <span class="tagline" data-i18n="tagline">utensilios de pastelería</span>
       </div>
     </div>
-    <ul class="nav-links" id="nav-links">
+    <ul class="nav-center" id="nav-links">
       <li><a href="#categories" data-i18n="nav.categories">Categorie</a></li>
-      <li><a href="#products"   data-i18n="nav.products">Prodotti</a></li>
+      <li><a href="#catalog"    data-i18n="nav.catalog">Catalogo</a></li>
       <li><a href="#about"      data-i18n="nav.about">Chi siamo</a></li>
-      <li><a href="#contact"    data-i18n="nav.contact">Contatti</a></li>
-      <li><a href="#newsletter" class="nav-cta" data-i18n="nav.cta">Newsletter</a></li>
+      <li><a href="#visit"      class="nav-cta" data-i18n="nav.visit">Vieni a trovarci</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <a href="https://pastry-manager.onrender.com" target="_blank" rel="noopener" class="nav-admin">
+        🔐 Area Admin
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 </header>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-inner">
-    <span class="hero-badge" data-i18n="hero.badge">Artigianale & Professionale</span>
-    <h1 data-i18n="hero.title">Tutto per la tua pasticceria</h1>
-    <p data-i18n="hero.sub">Stampi, sac-à-poche, torni, decorazioni e molto altro. Strumenti scelti per chi ama creare dolci meraviglie.</p>
-    <div class="hero-btns">
-      <a href="#products" class="btn-primary" data-i18n="hero.btn1">Scopri i prodotti</a>
-      <a href="#about"    class="btn-outline"  data-i18n="hero.btn2">Chi siamo</a>
+    <div class="hero-text fade-in">
+      <span class="hero-badge" data-i18n="hero.badge">Negozio fisico · Asunción</span>
+      <h1 data-i18n="hero.title">Il tuo angolo di <em>pasticceria</em></h1>
+      <p class="hero-desc" data-i18n="hero.sub">Entra nel nostro negozio e scopri centinaia di utensili professionali. Stampi, sac-à-poche, decorazioni e molto altro — tutto a portata di mano, da vedere e toccare dal vivo.</p>
+      <div class="hero-btns">
+        <a href="#visit"   class="btn-primary" data-i18n="hero.btn1">📍 Vieni a trovarci</a>
+        <a href="#catalog" class="btn-outline"  data-i18n="hero.btn2">Sfoglia il catalogo</a>
+      </div>
+      <div class="hero-info-row">
+        <div class="hero-info-item"><span class="ico">🕐</span><span data-i18n="hero.hours">Lun–Sab 9:00–19:00</span></div>
+        <div class="hero-info-item"><span class="ico">📞</span><span>+595 217291600</span></div>
+        <div class="hero-info-item"><span class="ico">📍</span><span data-i18n="hero.addr">Av. Eusebio Ayala, Asunción 001231</span></div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in fade-in-delay-2">
+      <img src="logo.png" alt="El Rincón de Liper" onerror="this.outerHTML='<div style=\'font-size:5rem\'>🧁</div>'" />
     </div>
   </div>
 </section>
 
 <!-- CATEGORIES -->
 <section id="categories">
-  <p class="section-label" data-i18n="cat.label">Esplora</p>
-  <h2 class="section-title" data-i18n="cat.title">Le nostre categorie</h2>
-  <p class="section-sub"   data-i18n="cat.sub">Trova lo strumento perfetto per ogni preparazione.</p>
+  <p class="section-label fade-in" data-i18n="cat.label">Cosa trovi da noi</p>
+  <h2 class="section-title fade-in fade-in-delay-1" data-i18n="cat.title">Le nostre categorie</h2>
+  <p class="section-sub fade-in fade-in-delay-2" data-i18n="cat.sub">Una selezione curata per ogni esigenza, sempre disponibile in negozio.</p>
   <div class="categories-grid">
-    <div class="cat-card">
+    <div class="cat-card fade-in">
       <div class="cat-icon">🎂</div>
       <h3 data-i18n="cat.c1.name">Stampi & Teglie</h3>
       <p  data-i18n="cat.c1.desc">Antiaderenti, in silicone, modulari</p>
     </div>
-    <div class="cat-card">
+    <div class="cat-card fade-in fade-in-delay-1">
       <div class="cat-icon">🎨</div>
       <h3 data-i18n="cat.c2.name">Decorazioni</h3>
       <p  data-i18n="cat.c2.desc">Coloranti, glitter, stencil, pasta di zucchero</p>
     </div>
-    <div class="cat-card">
+    <div class="cat-card fade-in fade-in-delay-2">
       <div class="cat-icon">🧁</div>
       <h3 data-i18n="cat.c3.name">Sac-à-poche</h3>
       <p  data-i18n="cat.c3.desc">Beccucci, sacche e kit completi</p>
     </div>
-    <div class="cat-card">
+    <div class="cat-card fade-in fade-in-delay-3">
       <div class="cat-icon">⚖️</div>
       <h3 data-i18n="cat.c4.name">Bilance & Misurini</h3>
       <p  data-i18n="cat.c4.desc">Precisione in ogni ricetta</p>
     </div>
-    <div class="cat-card">
+    <div class="cat-card fade-in fade-in-delay-4">
       <div class="cat-icon">🍫</div>
       <h3 data-i18n="cat.c5.name">Cioccolateria</h3>
-      <p  data-i18n="cat.c5.desc">Stampi per cioccolato, termometri, raschietti</p>
+      <p  data-i18n="cat.c5.desc">Stampi, termometri, raschietti</p>
     </div>
-    <div class="cat-card">
+    <div class="cat-card fade-in fade-in-delay-4">
       <div class="cat-icon">🫙</div>
       <h3 data-i18n="cat.c6.name">Confezionamento</h3>
-      <p  data-i18n="cat.c6.desc">Scatole, nastri, etichette personalizzabili</p>
+      <p  data-i18n="cat.c6.desc">Scatole, nastri, etichette</p>
     </div>
   </div>
 </section>
 
-<!-- FEATURED PRODUCTS -->
-<section id="products">
-  <p class="section-label" data-i18n="prod.label">Selezione</p>
-  <h2 class="section-title" data-i18n="prod.title">Prodotti in evidenza</h2>
-  <p class="section-sub"   data-i18n="prod.sub">I best-seller scelti dai nostri clienti.</p>
-  <div class="products-grid">
-    <div class="product-card">
-      <div class="product-img">🎂</div>
-      <div class="product-body">
-        <span class="badge-new" data-i18n="badge.new">Novità</span>
+<!-- CATALOG SHOWCASE -->
+<section id="catalog">
+  <p class="section-label fade-in" data-i18n="prod.label">In evidenza</p>
+  <h2 class="section-title fade-in fade-in-delay-1" data-i18n="prod.title">Dal nostro catalogo</h2>
+  <p class="section-sub fade-in fade-in-delay-2" data-i18n="prod.sub">Una piccola anteprima di quello che puoi trovare in negozio — vieni a scoprire tutto il resto!</p>
+  <div class="catalog-grid">
+    <div class="catalog-card fade-in">
+      <div class="catalog-img">🎂</div>
+      <div class="catalog-body">
+        <span class="highlight-badge" data-i18n="badge.new">Novità in negozio</span>
         <h3 data-i18n="p1.name">Set Stampi Silicone 6 pz</h3>
-        <p  data-i18n="p1.desc">Antiaderenti, lavabili in lavastoviglie, flessibili.</p>
-        <div class="product-footer">
-          <span class="price">€ 24,90</span>
-          <button class="add-btn" onclick="addCart()" data-i18n="btn.cart">Aggiungi</button>
-        </div>
+        <p  data-i18n="p1.desc">Antiaderenti, lavabili in lavastoviglie, flessibili. Disponibili in diverse forme e misure.</p>
+        <span class="in-store-badge">🏪 <span data-i18n="badge.instore">Disponibile in negozio</span></span>
       </div>
     </div>
-    <div class="product-card">
-      <div class="product-img">💉</div>
-      <div class="product-body">
+    <div class="catalog-card fade-in fade-in-delay-1">
+      <div class="catalog-img">🍦</div>
+      <div class="catalog-body">
         <h3 data-i18n="p2.name">Kit Sac-à-poche Pro</h3>
-        <p  data-i18n="p2.desc">20 beccucci in acciaio inox + 50 sacche usa e getta.</p>
-        <div class="product-footer">
-          <span class="price">€ 18,50</span>
-          <button class="add-btn" onclick="addCart()" data-i18n="btn.cart">Aggiungi</button>
-        </div>
+        <p  data-i18n="p2.desc">20 beccucci in acciaio inox + sacche professionali. Prova la differenza in mano prima di scegliere.</p>
+        <span class="in-store-badge">🏪 <span data-i18n="badge.instore">Disponibile in negozio</span></span>
       </div>
     </div>
-    <div class="product-card">
-      <div class="product-img">🌀</div>
-      <div class="product-body">
-        <span class="badge-new" data-i18n="badge.top">Top seller</span>
+    <div class="catalog-card fade-in fade-in-delay-2">
+      <div class="catalog-img">🥄</div>
+      <div class="catalog-body">
+        <span class="highlight-badge" data-i18n="badge.top">Più richiesto</span>
         <h3 data-i18n="p3.name">Spatola angolata 30 cm</h3>
-        <p  data-i18n="p3.desc">Acciaio inox, manico ergonomico antiscivolo.</p>
-        <div class="product-footer">
-          <span class="price">€ 9,90</span>
-          <button class="add-btn" onclick="addCart()" data-i18n="btn.cart">Aggiungi</button>
-        </div>
+        <p  data-i18n="p3.desc">Acciaio inox, manico ergonomico antiscivolo. Sentila in mano e capirai perché è la preferita.</p>
+        <span class="in-store-badge">🏪 <span data-i18n="badge.instore">Disponibile in negozio</span></span>
       </div>
     </div>
-    <div class="product-card">
-      <div class="product-img">🌡️</div>
-      <div class="product-body">
+    <div class="catalog-card fade-in fade-in-delay-3">
+      <div class="catalog-img">🌡️</div>
+      <div class="catalog-body">
         <h3 data-i18n="p4.name">Termometro digitale</h3>
-        <p  data-i18n="p4.desc">Lettura istantanea –50 °C / +300 °C. Indispensabile.</p>
-        <div class="product-footer">
-          <span class="price">€ 14,90</span>
-          <button class="add-btn" onclick="addCart()" data-i18n="btn.cart">Aggiungi</button>
-        </div>
+        <p  data-i18n="p4.desc">Lettura istantanea –50 °C / +300 °C. Indispensabile per cioccolato e caramello.</p>
+        <span class="in-store-badge">🏪 <span data-i18n="badge.instore">Disponibile in negozio</span></span>
       </div>
     </div>
   </div>
@@ -648,29 +388,62 @@
 
 <!-- WHY US -->
 <section id="why">
-  <p class="section-label" data-i18n="why.label">Perché noi</p>
-  <h2 class="section-title" data-i18n="why.title">La qualità che fa la differenza</h2>
-  <p class="section-sub"   data-i18n="why.sub">Ogni dettaglio è pensato per il tuo successo in cucina.</p>
+  <p class="section-label fade-in" data-i18n="why.label">La nostra esperienza</p>
+  <h2 class="section-title fade-in fade-in-delay-1" data-i18n="why.title">Perché scegliere El Rincón de Liper</h2>
+  <p class="section-sub fade-in fade-in-delay-2" data-i18n="why.sub">Non siamo un sito — siamo un negozio vero, con persone vere pronte ad aiutarti.</p>
   <div class="why-grid">
-    <div class="why-item">
-      <div class="why-icon">🚚</div>
-      <h3 data-i18n="why.w1.t">Spedizione rapida</h3>
-      <p  data-i18n="why.w1.d">Consegna in 24–48 h su tutto il territorio.</p>
+    <div class="why-item fade-in">
+      <div class="why-icon">🤝</div>
+      <h3 data-i18n="why.w1.t">Consulenza personale</h3>
+      <p  data-i18n="why.w1.d">Il nostro staff ti guida nella scelta dell'utensile giusto per ogni tecnica.</p>
     </div>
-    <div class="why-item">
+    <div class="why-item fade-in fade-in-delay-1">
+      <div class="why-icon">👐</div>
+      <h3 data-i18n="why.w2.t">Prova dal vivo</h3>
+      <p  data-i18n="why.w2.d">Tocca, valuta e confronta i prodotti prima di acquistare. Nessuna sorpresa.</p>
+    </div>
+    <div class="why-item fade-in fade-in-delay-2">
       <div class="why-icon">✅</div>
-      <h3 data-i18n="why.w2.t">Qualità garantita</h3>
-      <p  data-i18n="why.w2.d">Ogni prodotto è testato dai nostri esperti pasticceri.</p>
+      <h3 data-i18n="why.w3.t">Qualità selezionata</h3>
+      <p  data-i18n="why.w3.d">Ogni prodotto è scelto con cura dai nostri esperti pasticceri professionisti.</p>
     </div>
-    <div class="why-item">
-      <div class="why-icon">🔄</div>
-      <h3 data-i18n="why.w3.t">Reso facile</h3>
-      <p  data-i18n="why.w3.d">30 giorni per restituire o cambiare il prodotto.</p>
-    </div>
-    <div class="why-item">
+    <div class="why-item fade-in fade-in-delay-3">
       <div class="why-icon">💬</div>
-      <h3 data-i18n="why.w4.t">Supporto dedicato</h3>
-      <p  data-i18n="why.w4.d">Il nostro team risponde in meno di 2 ore.</p>
+      <h3 data-i18n="why.w4.t">Assistenza continua</h3>
+      <p  data-i18n="why.w4.d">Hai domande dopo l'acquisto? Passa in negozio o chiamaci — siamo qui.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-label fade-in" data-i18n="testi.label">Recensioni</p>
+  <h2 class="section-title fade-in fade-in-delay-1" data-i18n="testi.title">Cosa dicono i nostri clienti</h2>
+  <p class="section-sub fade-in fade-in-delay-2" data-i18n="testi.sub">Chi è venuto a trovarci sa già come andata.</p>
+  <div class="testi-grid">
+    <div class="testi-card fade-in">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-i18n="testi.t1">Sono entrata per uno stampo e ne sono uscita con tutto il necessario per il mio corso di cake design. Lo staff mi ha aiutata con una pazienza infinita!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🍳</div>
+        <div><div class="testi-name" data-i18n="testi.n1">Maria R.</div><div class="testi-role" data-i18n="testi.r1">Pasticcera professionista</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in fade-in-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-i18n="testi.t2">Finalmente un negozio dove puoi toccare tutto prima di comprare. La scelta è enorme e il personale conosce ogni singolo prodotto.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍🍳</div>
+        <div><div class="testi-name" data-i18n="testi.n2">Luca M.</div><div class="testi-role" data-i18n="testi.r2">Home baker appassionato</div></div>
+      </div>
+    </div>
+    <div class="testi-card fade-in fade-in-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text" data-i18n="testi.t3">Mi hanno consigliato gli attrezzi giusti per la mia prima torta decorata. Ora ci vado ogni settimana — è diventato il mio negozio di fiducia.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div><div class="testi-name" data-i18n="testi.n3">Sofia T.</div><div class="testi-role" data-i18n="testi.r3">Appassionata di pasticceria</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -678,59 +451,78 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="about-inner">
-    <div class="about-visual">
+    <div class="about-visual fade-in">
       <img src="logo.png" alt="El Rincón de Liper" onerror="this.outerHTML='<div style=\'font-size:6rem;text-align:center\'>🧁</div>'" />
     </div>
     <div class="about-text">
-      <p class="section-label" data-i18n="about.label">La nostra storia</p>
-      <h2 class="section-title" data-i18n="about.title">Passione per la pasticceria, dal 2010</h2>
-      <p data-i18n="about.p1">El Rincón de Liper nasce dall'amore per l'arte della pasticceria. Selezioniamo ogni utensile con cura, pensando sia ai professionisti che agli appassionati.</p>
-      <p data-i18n="about.p2">Il nostro catalogo cresce ogni mese con nuovi strumenti innovativi, perché crediamo che avere il giusto attrezzo faccia tutta la differenza tra un dolce buono e uno straordinario.</p>
-      <div class="stat-row">
+      <p class="section-label fade-in" data-i18n="about.label">La nostra storia</p>
+      <h2 class="section-title fade-in fade-in-delay-1" data-i18n="about.title">Un negozio nato dalla passione, dal 2010</h2>
+      <p class="fade-in fade-in-delay-2" data-i18n="about.p1">El Rincón de Liper è un negozio fisico nato dall'amore per l'arte della pasticceria. Abbiamo aperto le nostre porte ad Asunción nel 2010 con una missione semplice: offrire ai pasticceri — professionisti e appassionati — gli strumenti migliori, con una consulenza umana e competente.</p>
+      <p class="fade-in fade-in-delay-3" data-i18n="about.p2">Il nostro punto di forza è la relazione diretta con i clienti. Puoi venire a trovarci, toccare i prodotti, chiedere consigli e repartirti con la certezza di aver scelto bene.</p>
+      <div class="stat-row fade-in fade-in-delay-4">
         <div class="stat"><div class="num">500+</div><div class="lbl" data-i18n="stat.products">Prodotti</div></div>
         <div class="stat"><div class="num">12K</div><div class="lbl" data-i18n="stat.customers">Clienti</div></div>
-        <div class="stat"><div class="num">15</div><div class="lbl" data-i18n="stat.years">Anni di esp.</div></div>
+        <div class="stat"><div class="num">15</div><div class="lbl" data-i18n="stat.years">Anni di attività</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- NEWSLETTER -->
-<section id="newsletter">
-  <h2 data-i18n="news.title">Ricevi offerte esclusive</h2>
-  <p  data-i18n="news.sub">Iscriviti e ottieni il 10% di sconto sul primo ordine.</p>
-  <form class="newsletter-form" onsubmit="submitNewsletter(event)">
-    <input type="email" data-i18n-placeholder="news.placeholder" placeholder="La tua email" required />
-    <button type="submit" data-i18n="news.btn">Iscriviti</button>
-  </form>
+<!-- VISIT CTA -->
+<section id="visit">
+  <h2 class="fade-in" data-i18n="visit.title">Vieni a trovarci</h2>
+  <p class="fade-in fade-in-delay-1" data-i18n="visit.sub">Il nostro team ti aspetta in negozio. Nessun appuntamento necessario — entra e lasciati ispirare.</p>
+  <div class="visit-details fade-in fade-in-delay-2">
+    <div class="visit-detail">
+      <div class="vd-icon">📍</div>
+      <div class="vd-label" data-i18n="visit.addr.label">Indirizzo</div>
+      <div class="vd-val">Av. Eusebio Ayala<br>Asunción 001231</div>
+    </div>
+    <div class="visit-detail">
+      <div class="vd-icon">🕐</div>
+      <div class="vd-label" data-i18n="visit.hours.label">Orari</div>
+      <div class="vd-val" data-i18n="visit.hours.val">Lun–Sab: 9:00–19:00<br>Domenica: chiuso</div>
+    </div>
+    <div class="visit-detail">
+      <div class="vd-icon">📞</div>
+      <div class="vd-label" data-i18n="visit.phone.label">Telefono</div>
+      <div class="vd-val">+595 217291600</div>
+    </div>
+    <div class="visit-detail">
+      <div class="vd-icon">✉️</div>
+      <div class="vd-label">Email</div>
+      <div class="vd-val">info@elrincondeliper.com</div>
+    </div>
+  </div>
+  <a href="#contact" class="btn-visit fade-in fade-in-delay-3" data-i18n="visit.btn">✉️ Scrivici un messaggio</a>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <p class="section-label" data-i18n="contact.label">Contatti</p>
-  <h2 class="section-title" data-i18n="contact.title">Scrivici</h2>
-  <p class="section-sub"   data-i18n="contact.sub">Siamo qui per aiutarti a trovare lo strumento giusto.</p>
+  <p class="section-label fade-in" data-i18n="contact.label">Contatti</p>
+  <h2 class="section-title fade-in fade-in-delay-1" data-i18n="contact.title">Scrivici</h2>
+  <p class="section-sub fade-in fade-in-delay-2" data-i18n="contact.sub">Per informazioni su prodotti, disponibilità o prenotazioni — siamo felici di risponderti.</p>
   <div class="contact-inner">
-    <div class="contact-info">
+    <div class="contact-info fade-in">
       <h3 data-i18n="contact.info.title">Dove trovarci</h3>
       <div class="contact-item">
         <span class="ci-icon">📍</span>
-        <p><strong data-i18n="contact.info.addr">Indirizzo</strong>Via della Pasticceria 12, 20100 Milano</p>
+        <p><strong data-i18n="contact.info.addr">Indirizzo</strong>Av. Eusebio Ayala, Asunción 001231</p>
       </div>
       <div class="contact-item">
         <span class="ci-icon">📞</span>
-        <p><strong data-i18n="contact.info.phone">Telefono</strong>+39 02 1234 5678</p>
+        <p><strong data-i18n="contact.info.phone">Telefono</strong>+595 217291600</p>
       </div>
       <div class="contact-item">
         <span class="ci-icon">✉️</span>
-        <p><strong>Email</strong>info@liperbake.it</p>
+        <p><strong>Email</strong>info@elrincondeliper.com</p>
       </div>
       <div class="contact-item">
         <span class="ci-icon">🕐</span>
         <p><strong data-i18n="contact.info.hours">Orari</strong><span data-i18n="contact.info.hours.val">Lun–Sab 9:00–19:00</span></p>
       </div>
     </div>
-    <form class="contact-form" onsubmit="submitContact(event)">
+    <form class="contact-form fade-in fade-in-delay-2" onsubmit="submitContact(event)">
       <input type="text"  data-i18n-placeholder="form.name"    placeholder="Nome e cognome" required />
       <input type="email" data-i18n-placeholder="form.email"   placeholder="Email" required />
       <input type="text"  data-i18n-placeholder="form.subject" placeholder="Oggetto" />
@@ -745,7 +537,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <span class="brand">El Rincón de Liper</span>
-      <p data-i18n="footer.desc">Utensilios de pastelería — strumenti per chi crea dolci meraviglie ogni giorno.</p>
+      <p data-i18n="footer.desc">Negozio di utensilios de pastelería ad Asunción — da oltre 15 anni al servizio dei pasticceri.</p>
       <div class="social-row">
         <div class="social-btn" title="Instagram">📷</div>
         <div class="social-btn" title="Facebook">📘</div>
@@ -754,21 +546,20 @@
       </div>
     </div>
     <div class="footer-col">
-      <h4 data-i18n="footer.shop">Negozio</h4>
+      <h4 data-i18n="footer.store">Il negozio</h4>
       <ul>
         <li><a href="#categories" data-i18n="nav.categories">Categorie</a></li>
-        <li><a href="#products"   data-i18n="nav.products">Prodotti</a></li>
-        <li><a href="#" data-i18n="footer.new">Novità</a></li>
-        <li><a href="#" data-i18n="footer.sale">Offerte</a></li>
+        <li><a href="#catalog"    data-i18n="nav.catalog">Catalogo</a></li>
+        <li><a href="#about"      data-i18n="nav.about">Chi siamo</a></li>
+        <li><a href="#visit"      data-i18n="nav.visit">Vieni a trovarci</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.info">Informazioni</h4>
       <ul>
-        <li><a href="#about"   data-i18n="nav.about">Chi siamo</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contatti</a></li>
         <li><a href="#" data-i18n="footer.faq">FAQ</a></li>
-        <li><a href="#" data-i18n="footer.blog">Blog</a></li>
+        <li><a href="#" data-i18n="footer.blog">Blog & Ricette</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -777,295 +568,292 @@
         <li><a href="#" data-i18n="footer.privacy">Privacy Policy</a></li>
         <li><a href="#" data-i18n="footer.terms">Termini di servizio</a></li>
         <li><a href="#" data-i18n="footer.cookie">Cookie Policy</a></li>
-        <li><a href="#" data-i18n="footer.returns">Resi e rimborsi</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 El Rincón de Liper. <span data-i18n="footer.rights">Tutti i diritti riservati.</span></span>
-    <span data-i18n="footer.made">Fatto con ❤️ per chi ama i dolci</span>
+    <a href="https://pastry-manager.onrender.com" target="_blank" rel="noopener" class="footer-admin-link">🔐 Area Admin</a>
   </div>
 </footer>
 
-<!-- TOAST -->
+<button id="back-top" aria-label="Torna su" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div id="toast"></div>
 
 <script>
-  /* ── TRANSLATIONS ─────────────────────────────────────────────── */
-  const translations = {
-    it: {
-      tagline: "utensilios de pastelería",
-      "nav.categories": "Categorie", "nav.products": "Prodotti", "nav.about": "Chi siamo",
-      "nav.contact": "Contatti", "nav.cta": "Newsletter",
-      "hero.badge": "Artigianale & Professionale",
-      "hero.title": "Tutto per la tua pasticceria",
-      "hero.sub": "Stampi, sac-à-poche, torni, decorazioni e molto altro. Strumenti scelti per chi ama creare dolci meraviglie.",
-      "hero.btn1": "Scopri i prodotti", "hero.btn2": "Chi siamo",
-      "cat.label": "Esplora", "cat.title": "Le nostre categorie",
-      "cat.sub": "Trova lo strumento perfetto per ogni preparazione.",
-      "cat.c1.name": "Stampi & Teglie", "cat.c1.desc": "Antiaderenti, in silicone, modulari",
-      "cat.c2.name": "Decorazioni", "cat.c2.desc": "Coloranti, glitter, stencil, pasta di zucchero",
-      "cat.c3.name": "Sac-à-poche", "cat.c3.desc": "Beccucci, sacche e kit completi",
-      "cat.c4.name": "Bilance & Misurini", "cat.c4.desc": "Precisione in ogni ricetta",
-      "cat.c5.name": "Cioccolateria", "cat.c5.desc": "Stampi per cioccolato, termometri, raschietti",
-      "cat.c6.name": "Confezionamento", "cat.c6.desc": "Scatole, nastri, etichette personalizzabili",
-      "prod.label": "Selezione", "prod.title": "Prodotti in evidenza",
-      "prod.sub": "I best-seller scelti dai nostri clienti.",
-      "badge.new": "Novità", "badge.top": "Top seller",
-      "p1.name": "Set Stampi Silicone 6 pz", "p1.desc": "Antiaderenti, lavabili in lavastoviglie, flessibili.",
-      "p2.name": "Kit Sac-à-poche Pro", "p2.desc": "20 beccucci in acciaio inox + 50 sacche usa e getta.",
-      "p3.name": "Spatola angolata 30 cm", "p3.desc": "Acciaio inox, manico ergonomico antiscivolo.",
-      "p4.name": "Termometro digitale", "p4.desc": "Lettura istantanea –50 °C / +300 °C. Indispensabile.",
-      "btn.cart": "Aggiungi",
-      "why.label": "Perché noi", "why.title": "La qualità che fa la differenza",
-      "why.sub": "Ogni dettaglio è pensato per il tuo successo in cucina.",
-      "why.w1.t": "Spedizione rapida", "why.w1.d": "Consegna in 24–48 h su tutto il territorio.",
-      "why.w2.t": "Qualità garantita", "why.w2.d": "Ogni prodotto è testato dai nostri esperti pasticceri.",
-      "why.w3.t": "Reso facile", "why.w3.d": "30 giorni per restituire o cambiare il prodotto.",
-      "why.w4.t": "Supporto dedicato", "why.w4.d": "Il nostro team risponde in meno di 2 ore.",
-      "about.label": "La nostra storia", "about.title": "Passione per la pasticceria, dal 2010",
-      "about.p1": "El Rincón de Liper nasce dall'amore per l'arte della pasticceria. Selezioniamo ogni utensile con cura, pensando sia ai professionisti che agli appassionati.",
-      "about.p2": "Il nostro catalogo cresce ogni mese con nuovi strumenti innovativi, perché crediamo che avere il giusto attrezzo faccia tutta la differenza tra un dolce buono e uno straordinario.",
-      "stat.products": "Prodotti", "stat.customers": "Clienti", "stat.years": "Anni di esp.",
-      "news.title": "Ricevi offerte esclusive",
-      "news.sub": "Iscriviti e ottieni il 10% di sconto sul primo ordine.",
-      "news.placeholder": "La tua email", "news.btn": "Iscriviti",
-      "contact.label": "Contatti", "contact.title": "Scrivici",
-      "contact.sub": "Siamo qui per aiutarti a trovare lo strumento giusto.",
-      "contact.info.title": "Dove trovarci", "contact.info.addr": "Indirizzo",
-      "contact.info.phone": "Telefono", "contact.info.hours": "Orari",
-      "contact.info.hours.val": "Lun–Sab 9:00–19:00",
-      "form.name": "Nome e cognome", "form.email": "Email", "form.subject": "Oggetto",
-      "form.msg": "Il tuo messaggio…", "form.send": "Invia messaggio",
-      "footer.desc": "Utensilios de pastelería — strumenti per chi crea dolci meraviglie ogni giorno.",
-      "footer.shop": "Negozio", "footer.info": "Informazioni", "footer.legal": "Legale",
-      "footer.new": "Novità", "footer.sale": "Offerte", "footer.faq": "FAQ", "footer.blog": "Blog",
-      "footer.privacy": "Privacy Policy", "footer.terms": "Termini di servizio",
-      "footer.cookie": "Cookie Policy", "footer.returns": "Resi e rimborsi",
-      "footer.rights": "Tutti i diritti riservati.", "footer.made": "Fatto con ❤️ per chi ama i dolci",
-      "toast.cart": "Aggiunto al carrello! 🛒", "toast.newsletter": "Iscrizione avvenuta! Controlla la tua email.",
-      "toast.contact": "Messaggio inviato! Ti risponderemo presto."
-    },
-    es: {
-      tagline: "utensilios de pastelería",
-      "nav.categories": "Categorías", "nav.products": "Productos", "nav.about": "Quiénes somos",
-      "nav.contact": "Contacto", "nav.cta": "Newsletter",
-      "hero.badge": "Artesanal & Profesional",
-      "hero.title": "Todo para tu pastelería",
-      "hero.sub": "Moldes, mangas, tornos, decoraciones y mucho más. Herramientas elegidas para quienes aman crear dulces maravillas.",
-      "hero.btn1": "Ver productos", "hero.btn2": "Quiénes somos",
-      "cat.label": "Explorar", "cat.title": "Nuestras categorías",
-      "cat.sub": "Encuentra la herramienta perfecta para cada preparación.",
-      "cat.c1.name": "Moldes & Bandejas", "cat.c1.desc": "Antiadherentes, de silicona, modulares",
-      "cat.c2.name": "Decoraciones", "cat.c2.desc": "Colorantes, brillantinas, stencils, fondant",
-      "cat.c3.name": "Mangas pastelerías", "cat.c3.desc": "Boquillas, bolsas y kits completos",
-      "cat.c4.name": "Balanzas & Medidas", "cat.c4.desc": "Precisión en cada receta",
-      "cat.c5.name": "Chocolatería", "cat.c5.desc": "Moldes, termómetros, rasquetas",
-      "cat.c6.name": "Packaging", "cat.c6.desc": "Cajas, cintas, etiquetas personalizables",
-      "prod.label": "Selección", "prod.title": "Productos destacados",
-      "prod.sub": "Los más vendidos elegidos por nuestros clientes.",
-      "badge.new": "Nuevo", "badge.top": "Más vendido",
-      "p1.name": "Set Moldes Silicona 6 pz", "p1.desc": "Antiadherentes, aptos lavavajillas, flexibles.",
-      "p2.name": "Kit Manga Pastelera Pro", "p2.desc": "20 boquillas de acero inox + 50 bolsas desechables.",
-      "p3.name": "Espátula angulada 30 cm", "p3.desc": "Acero inox, mango ergonómico antideslizante.",
-      "p4.name": "Termómetro digital", "p4.desc": "Lectura instantánea –50 °C / +300 °C. Imprescindible.",
-      "btn.cart": "Añadir",
-      "why.label": "Por qué elegirnos", "why.title": "La calidad que marca la diferencia",
-      "why.sub": "Cada detalle está pensado para tu éxito en la cocina.",
-      "why.w1.t": "Envío rápido", "why.w1.d": "Entrega en 24–48 h en todo el territorio.",
-      "why.w2.t": "Calidad garantizada", "why.w2.d": "Cada producto es testado por nuestros expertos.",
-      "why.w3.t": "Devolución fácil", "why.w3.d": "30 días para devolver o cambiar el producto.",
-      "why.w4.t": "Soporte dedicado", "why.w4.d": "Nuestro equipo responde en menos de 2 horas.",
-      "about.label": "Nuestra historia", "about.title": "Pasión por la pastelería, desde 2010",
-      "about.p1": "El Rincón de Liper nace del amor por el arte de la pastelería. Seleccionamos cada utensilio con cuidado, pensando tanto en profesionales como en aficionados.",
-      "about.p2": "Nuestro catálogo crece cada mes con nuevas herramientas innovadoras, porque creemos que tener el utensilio adecuado marca la diferencia entre un dulce bueno y uno extraordinario.",
-      "stat.products": "Productos", "stat.customers": "Clientes", "stat.years": "Años de exp.",
-      "news.title": "Recibe ofertas exclusivas",
-      "news.sub": "Suscríbete y obtén un 10% de descuento en tu primer pedido.",
-      "news.placeholder": "Tu email", "news.btn": "Suscribirme",
-      "contact.label": "Contacto", "contact.title": "Escríbenos",
-      "contact.sub": "Estamos aquí para ayudarte a encontrar la herramienta adecuada.",
-      "contact.info.title": "Dónde encontrarnos", "contact.info.addr": "Dirección",
-      "contact.info.phone": "Teléfono", "contact.info.hours": "Horario",
-      "contact.info.hours.val": "Lun–Sáb 9:00–19:00",
-      "form.name": "Nombre y apellido", "form.email": "Email", "form.subject": "Asunto",
-      "form.msg": "Tu mensaje…", "form.send": "Enviar mensaje",
-      "footer.desc": "Utensilios de pastelería — herramientas para quienes crean dulces maravillas cada día.",
-      "footer.shop": "Tienda", "footer.info": "Información", "footer.legal": "Legal",
-      "footer.new": "Novedades", "footer.sale": "Ofertas", "footer.faq": "FAQ", "footer.blog": "Blog",
-      "footer.privacy": "Política de privacidad", "footer.terms": "Términos de servicio",
-      "footer.cookie": "Política de cookies", "footer.returns": "Devoluciones",
-      "footer.rights": "Todos los derechos reservados.", "footer.made": "Hecho con ❤️ para quienes aman los dulces",
-      "toast.cart": "¡Añadido al carrito! 🛒", "toast.newsletter": "¡Suscripción completada! Revisa tu email.",
-      "toast.contact": "¡Mensaje enviado! Te responderemos pronto."
-    },
-    en: {
-      tagline: "pastry utensils",
-      "nav.categories": "Categories", "nav.products": "Products", "nav.about": "About us",
-      "nav.contact": "Contact", "nav.cta": "Newsletter",
-      "hero.badge": "Artisan & Professional",
-      "hero.title": "Everything for your bakery",
-      "hero.sub": "Molds, piping bags, turntables, decorations and much more. Tools chosen for those who love creating sweet wonders.",
-      "hero.btn1": "Explore products", "hero.btn2": "About us",
-      "cat.label": "Explore", "cat.title": "Our categories",
-      "cat.sub": "Find the perfect tool for every preparation.",
-      "cat.c1.name": "Molds & Pans", "cat.c1.desc": "Non-stick, silicone, modular",
-      "cat.c2.name": "Decorations", "cat.c2.desc": "Food colors, glitters, stencils, fondant",
-      "cat.c3.name": "Piping bags", "cat.c3.desc": "Nozzles, bags and complete kits",
-      "cat.c4.name": "Scales & Measures", "cat.c4.desc": "Precision in every recipe",
-      "cat.c5.name": "Chocolate tools", "cat.c5.desc": "Chocolate molds, thermometers, scrapers",
-      "cat.c6.name": "Packaging", "cat.c6.desc": "Boxes, ribbons, custom labels",
-      "prod.label": "Selection", "prod.title": "Featured products",
-      "prod.sub": "Best-sellers chosen by our customers.",
-      "badge.new": "New", "badge.top": "Best seller",
-      "p1.name": "6-pc Silicone Mold Set", "p1.desc": "Non-stick, dishwasher safe, flexible.",
-      "p2.name": "Pro Piping Bag Kit", "p2.desc": "20 stainless steel tips + 50 disposable bags.",
-      "p3.name": "Offset spatula 30 cm", "p3.desc": "Stainless steel, non-slip ergonomic handle.",
-      "p4.name": "Digital thermometer", "p4.desc": "Instant read –50 °C / +300 °C. Essential.",
-      "btn.cart": "Add to cart",
-      "why.label": "Why us", "why.title": "Quality that makes the difference",
-      "why.sub": "Every detail is designed for your success in the kitchen.",
-      "why.w1.t": "Fast shipping", "why.w1.d": "Delivery in 24–48 h nationwide.",
-      "why.w2.t": "Guaranteed quality", "why.w2.d": "Every product is tested by our pastry experts.",
-      "why.w3.t": "Easy returns", "why.w3.d": "30 days to return or exchange the product.",
-      "why.w4.t": "Dedicated support", "why.w4.d": "Our team replies in less than 2 hours.",
-      "about.label": "Our story", "about.title": "Passion for pastry, since 2010",
-      "about.p1": "El Rincón de Liper was born from love for the art of pastry-making. We carefully select every utensil, thinking of both professionals and enthusiasts.",
-      "about.p2": "Our catalogue grows every month with innovative new tools, because we believe having the right tool makes all the difference between a good sweet and an extraordinary one.",
-      "stat.products": "Products", "stat.customers": "Customers", "stat.years": "Years exp.",
-      "news.title": "Get exclusive offers",
-      "news.sub": "Subscribe and get 10% off your first order.",
-      "news.placeholder": "Your email", "news.btn": "Subscribe",
-      "contact.label": "Contact", "contact.title": "Write to us",
-      "contact.sub": "We're here to help you find the right tool.",
-      "contact.info.title": "Where to find us", "contact.info.addr": "Address",
-      "contact.info.phone": "Phone", "contact.info.hours": "Hours",
-      "contact.info.hours.val": "Mon–Sat 9:00–19:00",
-      "form.name": "Full name", "form.email": "Email", "form.subject": "Subject",
-      "form.msg": "Your message…", "form.send": "Send message",
-      "footer.desc": "Pastry utensils — tools for those who create sweet wonders every day.",
-      "footer.shop": "Shop", "footer.info": "Information", "footer.legal": "Legal",
-      "footer.new": "New arrivals", "footer.sale": "Deals", "footer.faq": "FAQ", "footer.blog": "Blog",
-      "footer.privacy": "Privacy Policy", "footer.terms": "Terms of service",
-      "footer.cookie": "Cookie Policy", "footer.returns": "Returns & refunds",
-      "footer.rights": "All rights reserved.", "footer.made": "Made with ❤️ for sweet lovers",
-      "toast.cart": "Added to cart! 🛒", "toast.newsletter": "Subscribed! Check your inbox.",
-      "toast.contact": "Message sent! We'll reply soon."
-    },
-    fr: {
-      tagline: "ustensiles de pâtisserie",
-      "nav.categories": "Catégories", "nav.products": "Produits", "nav.about": "À propos",
-      "nav.contact": "Contact", "nav.cta": "Newsletter",
-      "hero.badge": "Artisanal & Professionnel",
-      "hero.title": "Tout pour votre pâtisserie",
-      "hero.sub": "Moules, poches à douille, plateaux, décorations et bien plus. Des outils choisis pour ceux qui aiment créer de doux chefs-d'œuvre.",
-      "hero.btn1": "Voir les produits", "hero.btn2": "À propos",
-      "cat.label": "Explorer", "cat.title": "Nos catégories",
-      "cat.sub": "Trouvez l'outil parfait pour chaque préparation.",
-      "cat.c1.name": "Moules & Plaques", "cat.c1.desc": "Antiadhésifs, silicone, modulaires",
-      "cat.c2.name": "Décorations", "cat.c2.desc": "Colorants, paillettes, stencils, pâte à sucre",
-      "cat.c3.name": "Poches à douille", "cat.c3.desc": "Douilles, poches et kits complets",
-      "cat.c4.name": "Balances & Mesures", "cat.c4.desc": "Précision dans chaque recette",
-      "cat.c5.name": "Chocolaterie", "cat.c5.desc": "Moules chocolat, thermomètres, raclettes",
-      "cat.c6.name": "Emballage", "cat.c6.desc": "Boîtes, rubans, étiquettes personnalisées",
-      "prod.label": "Sélection", "prod.title": "Produits vedettes",
-      "prod.sub": "Les meilleures ventes choisies par nos clients.",
-      "badge.new": "Nouveau", "badge.top": "Best-seller",
-      "p1.name": "Set Moules Silicone 6 pcs", "p1.desc": "Antiadhésifs, lavables au lave-vaisselle, flexibles.",
-      "p2.name": "Kit Poche à Douille Pro", "p2.desc": "20 douilles inox + 50 poches jetables.",
-      "p3.name": "Spatule coudée 30 cm", "p3.desc": "Inox, manche ergonomique antidérapant.",
-      "p4.name": "Thermomètre digital", "p4.desc": "Lecture instantanée –50 °C / +300 °C. Indispensable.",
-      "btn.cart": "Ajouter",
-      "why.label": "Pourquoi nous", "why.title": "La qualité qui fait la différence",
-      "why.sub": "Chaque détail est pensé pour votre succès en cuisine.",
-      "why.w1.t": "Livraison rapide", "why.w1.d": "Livraison en 24–48 h sur tout le territoire.",
-      "why.w2.t": "Qualité garantie", "why.w2.d": "Chaque produit est testé par nos experts pâtissiers.",
-      "why.w3.t": "Retours faciles", "why.w3.d": "30 jours pour retourner ou échanger le produit.",
-      "why.w4.t": "Support dédié", "why.w4.d": "Notre équipe répond en moins de 2 heures.",
-      "about.label": "Notre histoire", "about.title": "Passion pour la pâtisserie, depuis 2010",
-      "about.p1": "El Rincón de Liper est né de l'amour pour l'art de la pâtisserie. Nous sélectionnons chaque ustensile avec soin, en pensant aussi bien aux professionnels qu'aux passionnés.",
-      "about.p2": "Notre catalogue s'enrichit chaque mois de nouveaux outils innovants, car nous croyons que le bon ustensile fait toute la différence entre un bon dessert et un dessert extraordinaire.",
-      "stat.products": "Produits", "stat.customers": "Clients", "stat.years": "Ans d'exp.",
-      "news.title": "Recevez des offres exclusives",
-      "news.sub": "Abonnez-vous et obtenez 10% de réduction sur votre première commande.",
-      "news.placeholder": "Votre email", "news.btn": "S'abonner",
-      "contact.label": "Contact", "contact.title": "Écrivez-nous",
-      "contact.sub": "Nous sommes là pour vous aider à trouver le bon outil.",
-      "contact.info.title": "Où nous trouver", "contact.info.addr": "Adresse",
-      "contact.info.phone": "Téléphone", "contact.info.hours": "Horaires",
-      "contact.info.hours.val": "Lun–Sam 9h00–19h00",
-      "form.name": "Nom et prénom", "form.email": "Email", "form.subject": "Sujet",
-      "form.msg": "Votre message…", "form.send": "Envoyer le message",
-      "footer.desc": "Ustensiles de pâtisserie — outils pour ceux qui créent de doux chefs-d'œuvre chaque jour.",
-      "footer.shop": "Boutique", "footer.info": "Informations", "footer.legal": "Légal",
-      "footer.new": "Nouveautés", "footer.sale": "Promotions", "footer.faq": "FAQ", "footer.blog": "Blog",
-      "footer.privacy": "Politique de confidentialité", "footer.terms": "Conditions de service",
-      "footer.cookie": "Politique de cookies", "footer.returns": "Retours et remboursements",
-      "footer.rights": "Tous droits réservés.", "footer.made": "Fait avec ❤️ pour les amateurs de douceurs",
-      "toast.cart": "Ajouté au panier ! 🛒", "toast.newsletter": "Abonnement réussi ! Vérifiez votre email.",
-      "toast.contact": "Message envoyé ! Nous vous répondrons bientôt."
-    }
-  };
-
-  let currentLang = 'it';
-
-  function setLang(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang;
-    const t = translations[lang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key] !== undefined) el.textContent = t[key];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (t[key] !== undefined) el.placeholder = t[key];
-    });
-    document.querySelectorAll('#lang-bar button').forEach(btn => btn.classList.remove('active'));
-    document.getElementById('btn-' + lang).classList.add('active');
+const translations = {
+  it: {
+    "topbar.info": "📍 Vieni a trovarci – Av. Eusebio Ayala, Asunción 001231",
+    tagline: "utensilios de pastelería",
+    "nav.categories":"Categorie","nav.catalog":"Catalogo","nav.about":"Chi siamo",
+    "nav.visit":"Vieni a trovarci","nav.contact":"Contatti",
+    "hero.badge":"Negozio fisico · Asunción",
+    "hero.title":"Il tuo angolo di pasticceria",
+    "hero.sub":"Entra nel nostro negozio e scopri centinaia di utensili professionali. Stampi, sac-à-poche, decorazioni e molto altro — tutto a portata di mano, da vedere e toccare dal vivo.",
+    "hero.btn1":"📍 Vieni a trovarci","hero.btn2":"Sfoglia il catalogo",
+    "hero.hours":"Lun–Sab 9:00–19:00","hero.addr":"Av. Eusebio Ayala, Asunción 001231",
+    "cat.label":"Cosa trovi da noi","cat.title":"Le nostre categorie","cat.sub":"Una selezione curata per ogni esigenza, sempre disponibile in negozio.",
+    "cat.c1.name":"Stampi & Teglie","cat.c1.desc":"Antiaderenti, in silicone, modulari",
+    "cat.c2.name":"Decorazioni","cat.c2.desc":"Coloranti, glitter, stencil, pasta di zucchero",
+    "cat.c3.name":"Sac-à-poche","cat.c3.desc":"Beccucci, sacche e kit completi",
+    "cat.c4.name":"Bilance & Misurini","cat.c4.desc":"Precisione in ogni ricetta",
+    "cat.c5.name":"Cioccolateria","cat.c5.desc":"Stampi, termometri, raschietti",
+    "cat.c6.name":"Confezionamento","cat.c6.desc":"Scatole, nastri, etichette",
+    "prod.label":"In evidenza","prod.title":"Dal nostro catalogo","prod.sub":"Una piccola anteprima di quello che puoi trovare in negozio — vieni a scoprire tutto il resto!",
+    "badge.new":"Novità in negozio","badge.top":"Più richiesto","badge.instore":"Disponibile in negozio",
+    "p1.name":"Set Stampi Silicone 6 pz","p1.desc":"Antiaderenti, lavabili in lavastoviglie, flessibili. Disponibili in diverse forme e misure.",
+    "p2.name":"Kit Sac-à-poche Pro","p2.desc":"20 beccucci in acciaio inox + sacche professionali. Prova la differenza in mano prima di scegliere.",
+    "p3.name":"Spatola angolata 30 cm","p3.desc":"Acciaio inox, manico ergonomico antiscivolo. Sentila in mano e capirai perché è la preferita.",
+    "p4.name":"Termometro digitale","p4.desc":"Lettura istantanea –50 °C / +300 °C. Indispensabile per cioccolato e caramello.",
+    "why.label":"La nostra esperienza","why.title":"Perché scegliere El Rincón de Liper","why.sub":"Non siamo un sito — siamo un negozio vero, con persone vere pronte ad aiutarti.",
+    "why.w1.t":"Consulenza personale","why.w1.d":"Il nostro staff ti guida nella scelta dell'utensile giusto per ogni tecnica.",
+    "why.w2.t":"Prova dal vivo","why.w2.d":"Tocca, valuta e confronta i prodotti prima di acquistare. Nessuna sorpresa.",
+    "why.w3.t":"Qualità selezionata","why.w3.d":"Ogni prodotto è scelto con cura dai nostri esperti pasticceri professionisti.",
+    "why.w4.t":"Assistenza continua","why.w4.d":"Hai domande dopo l'acquisto? Passa in negozio o chiamaci — siamo qui.",
+    "testi.label":"Recensioni","testi.title":"Cosa dicono i nostri clienti","testi.sub":"Chi è venuto a trovarci sa già come andata.",
+    "testi.t1":"Sono entrata per uno stampo e ne sono uscita con tutto il necessario per il mio corso di cake design. Lo staff mi ha aiutata con una pazienza infinita!",
+    "testi.n1":"Maria R.","testi.r1":"Pasticcera professionista",
+    "testi.t2":"Finalmente un negozio dove puoi toccare tutto prima di comprare. La scelta è enorme e il personale conosce ogni singolo prodotto.",
+    "testi.n2":"Luca M.","testi.r2":"Home baker appassionato",
+    "testi.t3":"Mi hanno consigliato gli attrezzi giusti per la mia prima torta decorata. Ora ci vado ogni settimana — è diventato il mio negozio di fiducia.",
+    "testi.n3":"Sofia T.","testi.r3":"Appassionata di pasticceria",
+    "about.label":"La nostra storia","about.title":"Un negozio nato dalla passione, dal 2010",
+    "about.p1":"El Rincón de Liper è un negozio fisico nato dall'amore per l'arte della pasticceria. Abbiamo aperto le nostre porte ad Asunción nel 2010 con una missione semplice: offrire ai pasticceri — professionisti e appassionati — gli strumenti migliori, con una consulenza umana e competente.",
+    "about.p2":"Il nostro punto di forza è la relazione diretta con i clienti. Puoi venire a trovarci, toccare i prodotti, chiedere consigli e repartirti con la certezza di aver scelto bene.",
+    "stat.products":"Prodotti","stat.customers":"Clienti","stat.years":"Anni di attività",
+    "visit.title":"Vieni a trovarci","visit.sub":"Il nostro team ti aspetta in negozio. Nessun appuntamento necessario — entra e lasciati ispirare.",
+    "visit.addr.label":"Indirizzo","visit.hours.label":"Orari",
+    "visit.hours.val":"Lun–Sab: 9:00–19:00\nDomenica: chiuso",
+    "visit.phone.label":"Telefono","visit.btn":"✉️ Scrivici un messaggio",
+    "contact.label":"Contatti","contact.title":"Scrivici","contact.sub":"Per informazioni su prodotti, disponibilità o prenotazioni — siamo felici di risponderti.",
+    "contact.info.title":"Dove trovarci","contact.info.addr":"Indirizzo","contact.info.phone":"Telefono","contact.info.hours":"Orari",
+    "contact.info.hours.val":"Lun–Sab 9:00–19:00",
+    "form.name":"Nome e cognome","form.email":"Email","form.subject":"Oggetto","form.msg":"Il tuo messaggio…","form.send":"Invia messaggio",
+    "footer.desc":"Negozio di utensilios de pastelería ad Asunción — da oltre 15 anni al servizio dei pasticceri.",
+    "footer.store":"Il negozio","footer.info":"Informazioni","footer.legal":"Legale",
+    "footer.faq":"FAQ","footer.blog":"Blog & Ricette",
+    "footer.privacy":"Privacy Policy","footer.terms":"Termini di servizio","footer.cookie":"Cookie Policy",
+    "footer.rights":"Tutti i diritti riservati.",
+    "toast.contact":"Messaggio inviato! Ti risponderemo presto."
+  },
+  es: {
+    "topbar.info": "📍 Visítanos – Av. Eusebio Ayala, Asunción 001231",
+    tagline:"utensilios de pastelería",
+    "nav.categories":"Categorías","nav.catalog":"Catálogo","nav.about":"Quiénes somos",
+    "nav.visit":"Visítanos","nav.contact":"Contacto",
+    "hero.badge":"Tienda física · Asunción",
+    "hero.title":"Tu rincón de pastelería",
+    "hero.sub":"Entra en nuestra tienda y descubre cientos de utensilios profesionales. Moldes, mangas, decoraciones y mucho más — todo al alcance de la mano, para ver y tocar en persona.",
+    "hero.btn1":"📍 Visítanos","hero.btn2":"Ver el catálogo",
+    "hero.hours":"Lun–Sáb 9:00–19:00","hero.addr":"Av. Eusebio Ayala, Asunción 001231",
+    "cat.label":"Qué encontrarás","cat.title":"Nuestras categorías","cat.sub":"Una selección cuidada para cada necesidad, siempre disponible en tienda.",
+    "cat.c1.name":"Moldes & Bandejas","cat.c1.desc":"Antiadherentes, de silicona, modulares",
+    "cat.c2.name":"Decoraciones","cat.c2.desc":"Colorantes, brillantinas, stencils, fondant",
+    "cat.c3.name":"Mangas pastelerías","cat.c3.desc":"Boquillas, bolsas y kits completos",
+    "cat.c4.name":"Balanzas & Medidas","cat.c4.desc":"Precisión en cada receta",
+    "cat.c5.name":"Chocolatería","cat.c5.desc":"Moldes, termómetros, rasquetas",
+    "cat.c6.name":"Packaging","cat.c6.desc":"Cajas, cintas, etiquetas",
+    "prod.label":"En evidencia","prod.title":"De nuestro catálogo","prod.sub":"Un pequeño adelanto de lo que puedes encontrar en tienda — ¡ven a descubrir el resto!",
+    "badge.new":"Novedad en tienda","badge.top":"Más solicitado","badge.instore":"Disponible en tienda",
+    "p1.name":"Set Moldes Silicona 6 pz","p1.desc":"Antiadherentes, aptos lavavajillas, flexibles. Disponibles en distintas formas y tamaños.",
+    "p2.name":"Kit Manga Pastelera Pro","p2.desc":"20 boquillas de acero inox + bolsas profesionales. Prueba la diferencia en la mano antes de elegir.",
+    "p3.name":"Espátula angulada 30 cm","p3.desc":"Acero inox, mango ergonómico antideslizante. Sostenla y entenderás por qué es la favorita.",
+    "p4.name":"Termómetro digital","p4.desc":"Lectura instantánea –50 °C / +300 °C. Imprescindible para chocolate y caramelo.",
+    "why.label":"Nuestra experiencia","why.title":"Por qué elegir El Rincón de Liper","why.sub":"No somos un sitio web — somos una tienda real, con personas reales listas para ayudarte.",
+    "why.w1.t":"Asesoramiento personal","why.w1.d":"Nuestro equipo te orienta en la elección del utensilio adecuado para cada técnica.",
+    "why.w2.t":"Prueba en persona","why.w2.d":"Toca, evalúa y compara los productos antes de comprar. Sin sorpresas.",
+    "why.w3.t":"Calidad seleccionada","why.w3.d":"Cada producto es elegido con cuidado por nuestros expertos pasteleros profesionales.",
+    "why.w4.t":"Asistencia continua","why.w4.d":"¿Tienes dudas después de la compra? Pásate por la tienda o llámanos — estamos aquí.",
+    "testi.label":"Reseñas","testi.title":"Lo que dicen nuestros clientes","testi.sub":"Quienes nos han visitado ya saben cómo va.",
+    "testi.t1":"Entré a por un molde y salí con todo lo necesario para mi curso de cake design. ¡El equipo me ayudó con una paciencia infinita!",
+    "testi.n1":"Maria R.","testi.r1":"Pastelera profesional",
+    "testi.t2":"Por fin una tienda donde puedes tocar todo antes de comprar. La selección es enorme y el personal conoce cada producto.",
+    "testi.n2":"Luca M.","testi.r2":"Home baker apasionado",
+    "testi.t3":"Me recomendaron los utensilios perfectos para mi primera tarta decorada. Ahora voy cada semana — se ha convertido en mi tienda de confianza.",
+    "testi.n3":"Sofia T.","testi.r3":"Apasionada de la pastelería",
+    "about.label":"Nuestra historia","about.title":"Una tienda nacida de la pasión, desde 2010",
+    "about.p1":"El Rincón de Liper es una tienda física nacida del amor por el arte de la pastelería. Abrimos nuestras puertas en Asunción en 2010 con una misión sencilla: ofrecer a los pasteleros — profesionales y aficionados — las mejores herramientas, con un asesoramiento humano y competente.",
+    "about.p2":"Nuestro punto fuerte es la relación directa con los clientes. Puedes visitarnos, tocar los productos, pedir consejo y marcharte con la certeza de haber elegido bien.",
+    "stat.products":"Productos","stat.customers":"Clientes","stat.years":"Años de actividad",
+    "visit.title":"Visítanos","visit.sub":"Nuestro equipo te espera en tienda. Sin cita previa — entra y déjate inspirar.",
+    "visit.addr.label":"Dirección","visit.hours.label":"Horario",
+    "visit.hours.val":"Lun–Sáb: 9:00–19:00\nDomingo: cerrado",
+    "visit.phone.label":"Teléfono","visit.btn":"✉️ Escríbenos un mensaje",
+    "contact.label":"Contacto","contact.title":"Escríbenos","contact.sub":"Para información sobre productos, disponibilidad o reservas — estaremos encantados de responderte.",
+    "contact.info.title":"Dónde encontrarnos","contact.info.addr":"Dirección","contact.info.phone":"Teléfono","contact.info.hours":"Horario",
+    "contact.info.hours.val":"Lun–Sáb 9:00–19:00",
+    "form.name":"Nombre y apellido","form.email":"Email","form.subject":"Asunto","form.msg":"Tu mensaje…","form.send":"Enviar mensaje",
+    "footer.desc":"Tienda de utensilios de pastelería en Asunción — más de 15 años al servicio de los pasteleros.",
+    "footer.store":"La tienda","footer.info":"Información","footer.legal":"Legal",
+    "footer.faq":"FAQ","footer.blog":"Blog & Recetas",
+    "footer.privacy":"Política de privacidad","footer.terms":"Términos de servicio","footer.cookie":"Política de cookies",
+    "footer.rights":"Todos los derechos reservados.",
+    "toast.contact":"¡Mensaje enviado! Te responderemos pronto."
+  },
+  en: {
+    "topbar.info": "📍 Come visit us – Av. Eusebio Ayala, Asunción 001231",
+    tagline:"pastry utensils",
+    "nav.categories":"Categories","nav.catalog":"Catalogue","nav.about":"About us",
+    "nav.visit":"Visit us","nav.contact":"Contact",
+    "hero.badge":"Physical store · Asunción",
+    "hero.title":"Your pastry corner",
+    "hero.sub":"Step into our store and discover hundreds of professional tools. Molds, piping bags, decorations and much more — all within reach, to see and touch in person.",
+    "hero.btn1":"📍 Visit us","hero.btn2":"Browse catalogue",
+    "hero.hours":"Mon–Sat 9:00–19:00","hero.addr":"Av. Eusebio Ayala, Asunción 001231",
+    "cat.label":"What you'll find","cat.title":"Our categories","cat.sub":"A curated selection for every need, always available in store.",
+    "cat.c1.name":"Molds & Pans","cat.c1.desc":"Non-stick, silicone, modular",
+    "cat.c2.name":"Decorations","cat.c2.desc":"Food colors, glitters, stencils, fondant",
+    "cat.c3.name":"Piping bags","cat.c3.desc":"Nozzles, bags and complete kits",
+    "cat.c4.name":"Scales & Measures","cat.c4.desc":"Precision in every recipe",
+    "cat.c5.name":"Chocolate tools","cat.c5.desc":"Molds, thermometers, scrapers",
+    "cat.c6.name":"Packaging","cat.c6.desc":"Boxes, ribbons, labels",
+    "prod.label":"Highlights","prod.title":"From our catalogue","prod.sub":"A small preview of what you can find in store — come discover the rest!",
+    "badge.new":"New in store","badge.top":"Most requested","badge.instore":"Available in store",
+    "p1.name":"6-pc Silicone Mold Set","p1.desc":"Non-stick, dishwasher safe, flexible. Available in various shapes and sizes.",
+    "p2.name":"Pro Piping Bag Kit","p2.desc":"20 stainless steel nozzles + professional bags. Feel the difference in your hand before choosing.",
+    "p3.name":"Offset spatula 30 cm","p3.desc":"Stainless steel, non-slip ergonomic handle. Hold it and you'll understand why it's everyone's favourite.",
+    "p4.name":"Digital thermometer","p4.desc":"Instant read –50 °C / +300 °C. Essential for chocolate and caramel work.",
+    "why.label":"Our experience","why.title":"Why choose El Rincón de Liper","why.sub":"We're not a website — we're a real store, with real people ready to help you.",
+    "why.w1.t":"Personal advice","why.w1.d":"Our staff guides you in choosing the right tool for every technique.",
+    "why.w2.t":"Try before you buy","why.w2.d":"Touch, assess and compare products before purchasing. No surprises.",
+    "why.w3.t":"Curated quality","why.w3.d":"Every product is carefully selected by our professional pastry experts.",
+    "why.w4.t":"Ongoing support","why.w4.d":"Questions after your purchase? Pop in or call us — we're here.",
+    "testi.label":"Reviews","testi.title":"What our customers say","testi.sub":"Those who've visited us already know how it goes.",
+    "testi.t1":"I came in for a mold and left with everything I needed for my cake design course. The staff helped me with infinite patience!",
+    "testi.n1":"Maria R.","testi.r1":"Professional pastry chef",
+    "testi.t2":"Finally a store where you can touch everything before buying. The selection is huge and the staff knows every single product.",
+    "testi.n2":"Luca M.","testi.r2":"Passionate home baker",
+    "testi.t3":"They recommended the perfect tools for my first decorated cake. Now I go every week — it's become my go-to shop.",
+    "testi.n3":"Sofia T.","testi.r3":"Pastry enthusiast",
+    "about.label":"Our story","about.title":"A store born from passion, since 2010",
+    "about.p1":"El Rincón de Liper is a physical store born from love for the art of pastry. We opened our doors in Asunción in 2010 with a simple mission: to offer pastry chefs — professionals and enthusiasts alike — the best tools, with genuine, expert advice.",
+    "about.p2":"Our greatest strength is the direct relationship with our customers. You can come visit, touch the products, ask for advice, and leave confident you've made the right choice.",
+    "stat.products":"Products","stat.customers":"Customers","stat.years":"Years in business",
+    "visit.title":"Come visit us","visit.sub":"Our team is waiting in store. No appointment needed — just come in and get inspired.",
+    "visit.addr.label":"Address","visit.hours.label":"Hours",
+    "visit.hours.val":"Mon–Sat: 9:00–19:00\nSunday: closed",
+    "visit.phone.label":"Phone","visit.btn":"✉️ Send us a message",
+    "contact.label":"Contact","contact.title":"Write to us","contact.sub":"For information on products, availability or reservations — we're happy to get back to you.",
+    "contact.info.title":"Where to find us","contact.info.addr":"Address","contact.info.phone":"Phone","contact.info.hours":"Hours",
+    "contact.info.hours.val":"Mon–Sat 9:00–19:00",
+    "form.name":"Full name","form.email":"Email","form.subject":"Subject","form.msg":"Your message…","form.send":"Send message",
+    "footer.desc":"Pastry utensils store in Asunción — over 15 years serving pastry chefs.",
+    "footer.store":"The store","footer.info":"Information","footer.legal":"Legal",
+    "footer.faq":"FAQ","footer.blog":"Blog & Recipes",
+    "footer.privacy":"Privacy Policy","footer.terms":"Terms of service","footer.cookie":"Cookie Policy",
+    "footer.rights":"All rights reserved.",
+    "toast.contact":"Message sent! We'll reply soon."
+  },
+  fr: {
+    "topbar.info": "📍 Venez nous rendre visite – Av. Eusebio Ayala, Asunción 001231",
+    tagline:"ustensiles de pâtisserie",
+    "nav.categories":"Catégories","nav.catalog":"Catalogue","nav.about":"À propos",
+    "nav.visit":"Nous rendre visite","nav.contact":"Contact",
+    "hero.badge":"Boutique physique · Asunción",
+    "hero.title":"Votre coin pâtisserie",
+    "hero.sub":"Entrez dans notre boutique et découvrez des centaines d'ustensiles professionnels. Moules, poches, décorations et bien plus — tout à portée de main, à voir et toucher en personne.",
+    "hero.btn1":"📍 Nous rendre visite","hero.btn2":"Parcourir le catalogue",
+    "hero.hours":"Lun–Sam 9h00–19h00","hero.addr":"Av. Eusebio Ayala, Asunción 001231",
+    "cat.label":"Ce que vous trouverez","cat.title":"Nos catégories","cat.sub":"Une sélection soignée pour chaque besoin, toujours disponible en boutique.",
+    "cat.c1.name":"Moules & Plaques","cat.c1.desc":"Antiadhésifs, silicone, modulaires",
+    "cat.c2.name":"Décorations","cat.c2.desc":"Colorants, paillettes, stencils, pâte à sucre",
+    "cat.c3.name":"Poches à douille","cat.c3.desc":"Douilles, poches et kits complets",
+    "cat.c4.name":"Balances & Mesures","cat.c4.desc":"Précision dans chaque recette",
+    "cat.c5.name":"Chocolaterie","cat.c5.desc":"Moules, thermomètres, raclettes",
+    "cat.c6.name":"Emballage","cat.c6.desc":"Boîtes, rubans, étiquettes",
+    "prod.label":"À la une","prod.title":"De notre catalogue","prod.sub":"Un petit aperçu de ce que vous trouverez en boutique — venez découvrir le reste !",
+    "badge.new":"Nouveauté en boutique","badge.top":"Le plus demandé","badge.instore":"Disponible en boutique",
+    "p1.name":"Set Moules Silicone 6 pcs","p1.desc":"Antiadhésifs, lavables au lave-vaisselle, flexibles. Disponibles en différentes formes et tailles.",
+    "p2.name":"Kit Poche à Douille Pro","p2.desc":"20 douilles inox + poches professionnelles. Ressentez la différence en main avant de choisir.",
+    "p3.name":"Spatule coudée 30 cm","p3.desc":"Inox, manche ergonomique antidérapant. Tenez-la et vous comprendrez pourquoi c'est la préférée.",
+    "p4.name":"Thermomètre digital","p4.desc":"Lecture instantanée –50 °C / +300 °C. Indispensable pour le chocolat et le caramel.",
+    "why.label":"Notre expérience","why.title":"Pourquoi choisir El Rincón de Liper","why.sub":"Nous ne sommes pas un site web — nous sommes une vraie boutique, avec de vraies personnes prêtes à vous aider.",
+    "why.w1.t":"Conseil personnalisé","why.w1.d":"Notre équipe vous guide dans le choix du bon ustensile pour chaque technique.",
+    "why.w2.t":"Essai en personne","why.w2.d":"Touchez, évaluez et comparez les produits avant d'acheter. Aucune surprise.",
+    "why.w3.t":"Qualité sélectionnée","why.w3.d":"Chaque produit est soigneusement choisi par nos experts pâtissiers professionnels.",
+    "why.w4.t":"Assistance continue","why.w4.d":"Des questions après l'achat ? Repassez en boutique ou appelez-nous — nous sommes là.",
+    "testi.label":"Avis","testi.title":"Ce que disent nos clients","testi.sub":"Ceux qui nous ont rendu visite savent déjà comment ça se passe.",
+    "testi.t1":"Je suis entrée pour un moule et je suis ressortie avec tout le nécessaire pour mon cours de cake design. L'équipe m'a aidée avec une patience infinie !",
+    "testi.n1":"Maria R.","testi.r1":"Pâtissière professionnelle",
+    "testi.t2":"Enfin une boutique où l'on peut tout toucher avant d'acheter. Le choix est immense et le personnel connaît chaque produit.",
+    "testi.n2":"Luca M.","testi.r2":"Home baker passionné",
+    "testi.t3":"Ils m'ont conseillé les bons outils pour mon premier gâteau décoré. J'y vais maintenant chaque semaine — c'est devenu ma boutique de confiance.",
+    "testi.n3":"Sofia T.","testi.r3":"Passionnée de pâtisserie",
+    "about.label":"Notre histoire","about.title":"Une boutique née de la passion, depuis 2010",
+    "about.p1":"El Rincón de Liper est une boutique physique née de l'amour pour l'art de la pâtisserie. Nous avons ouvert nos portes à Asunción en 2010 avec une mission simple : offrir aux pâtissiers — professionnels et passionnés — les meilleurs outils, avec un conseil humain et compétent.",
+    "about.p2":"Notre point fort est la relation directe avec les clients. Vous pouvez venir nous rendre visite, toucher les produits, demander conseil et repartir avec la certitude d'avoir bien choisi.",
+    "stat.products":"Produits","stat.customers":"Clients","stat.years":"Ans d'activité",
+    "visit.title":"Venez nous rendre visite","visit.sub":"Notre équipe vous attend en boutique. Sans rendez-vous — entrez et laissez-vous inspirer.",
+    "visit.addr.label":"Adresse","visit.hours.label":"Horaires",
+    "visit.hours.val":"Lun–Sam : 9h00–19h00\nDimanche : fermé",
+    "visit.phone.label":"Téléphone","visit.btn":"✉️ Envoyez-nous un message",
+    "contact.label":"Contact","contact.title":"Écrivez-nous","contact.sub":"Pour des informations sur les produits, la disponibilité ou les réservations — nous serons ravis de vous répondre.",
+    "contact.info.title":"Où nous trouver","contact.info.addr":"Adresse","contact.info.phone":"Téléphone","contact.info.hours":"Horaires",
+    "contact.info.hours.val":"Lun–Sam 9h00–19h00",
+    "form.name":"Nom et prénom","form.email":"Email","form.subject":"Sujet","form.msg":"Votre message…","form.send":"Envoyer le message",
+    "footer.desc":"Boutique d'ustensiles de pâtisserie à Asunción — plus de 15 ans au service des pâtissiers.",
+    "footer.store":"La boutique","footer.info":"Informations","footer.legal":"Légal",
+    "footer.faq":"FAQ","footer.blog":"Blog & Recettes",
+    "footer.privacy":"Politique de confidentialité","footer.terms":"Conditions de service","footer.cookie":"Politique de cookies",
+    "footer.rights":"Tous droits réservés.",
+    "toast.contact":"Message envoyé ! Nous vous répondrons bientôt."
   }
+};
 
-  /* ── HAMBURGER ────────────────────────────────────────────────── */
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('nav-links').classList.toggle('open');
+let currentLang = 'it';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const t = translations[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (t[key] !== undefined) el.textContent = t[key];
   });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (t[key] !== undefined) el.placeholder = t[key];
   });
+  document.querySelectorAll('#lang-bar button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + lang).classList.add('active');
+}
 
-  /* ── TOAST ────────────────────────────────────────────────────── */
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('nav-links').classList.toggle('open');
+});
+document.querySelectorAll('.nav-center a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+});
 
-  function addCart() {
-    showToast(translations[currentLang]['toast.cart']);
-  }
-  function submitNewsletter(e) {
-    e.preventDefault();
-    showToast(translations[currentLang]['toast.newsletter']);
-    e.target.reset();
-  }
-  function submitContact(e) {
-    e.preventDefault();
-    showToast(translations[currentLang]['toast.contact']);
-    e.target.reset();
-  }
+const header     = document.getElementById('main-header');
+const progressBar= document.getElementById('progress-bar');
+const backTop    = document.getElementById('back-top');
 
-  /* ── SMOOTH SCROLL OFFSET ─────────────────────────────────────── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const offset = 80;
-        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
-      }
-    });
+window.addEventListener('scroll', () => {
+  const s = window.scrollY, total = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (s / total * 100) + '%';
+  header.classList.toggle('scrolled', s > 60);
+  backTop.classList.toggle('visible', s > 400);
+}, { passive: true });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function submitContact(e) { e.preventDefault(); showToast(translations[currentLang]['toast.contact']); e.target.reset(); }
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
   });
+});
 </script>
 </body>
 </html>
